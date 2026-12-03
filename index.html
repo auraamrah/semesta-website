@@ -14,6 +14,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("semesta-tema") === "merdeka")
+          document.documentElement.setAttribute("data-theme", "merdeka");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div class="aura" aria-hidden="true"></div>
@@ -23,6 +29,10 @@
         <a href="#filosofi">Filosofi</a><a href="#mengapa">Mengapa</a
         ><a href="#visi-misi">Visi &amp; Misi</a><a href="#gagasan">Gagasan</a
         ><a href="#azra">Tentang Azra</a>
+      </div>
+      <div class="theme" role="group" aria-label="Pilih tema warna">
+        <button type="button" data-t="senja" aria-pressed="true"><span>Senja</span></button
+        ><button type="button" data-t="merdeka" aria-pressed="false"><span>Merdeka</span></button>
       </div>
       <a class="btn btn-p btn-s" href="#dukung">Dukung</a>
     </nav>
@@ -40,6 +50,13 @@
           </p>
           <p class="hash">#PemiluPPITurki</p>
         </div>
+        <div class="cd" id="countdown" role="timer" aria-label="Hitung mundur menuju pemungutan suara">
+          <div class="cd-box"><b data-u="d">--</b><span>hari</span></div>
+          <div class="cd-box"><b data-u="h">--</b><span>jam</span></div>
+          <div class="cd-box"><b data-u="m">--</b><span>menit</span></div>
+          <div class="cd-box"><b data-u="s">--</b><span>detik</span></div>
+          <p class="cd-msg" hidden></p>
+        </div>
       </div>
     </header>
 
@@ -50,12 +67,12 @@
           <h2>Banyak cahaya, <em>satu semesta</em></h2>
           <p class="quote">
             Ruang luas yang menaungi berbagai unsur, masing-masing dengan karakter, potensi, dan
-            perannya sendiri.
+            perannya sendiri
           </p>
         </div>
         <div class="body">
           <p>
-            Semesta merupakan gambaran tentang ruang luas yang menaungi berbagai unsur dengan
+            <u>Semesta</u> merupakan gambaran tentang ruang luas yang menaungi berbagai unsur dengan
             karakteristik, potensi, dan perannya masing-masing. Setiap unsur memiliki keunikan,
             perbedaan, dan kelebihannya sendiri, tetapi keberadaannya saling terhubung dan membentuk
             satu kesatuan yang saling menjaga dan melengkapi, hingga menciptakan sesuatu yang
@@ -64,7 +81,7 @@
           <p>
             Begitulah kami memandang PPI Turki. Pelajar Indonesia di Turki datang dari daerah,
             jurusan, kota, dan latar yang berbeda. Perbedaan itu bukan sesuatu yang perlu
-            diseragamkan, melainkan kekuatan yang perlu diberi ruang. SEMESTA adalah tekad untuk
+            diseragamkan, melainkan kekuatan yang perlu diberi ruang. Oleh itu, <b><i>SEMESTA</i></b> adalah tekad untuk
             menaungi, memberdayakan, dan merawat setiap keunikan di dalam satu kesatuan yang utuh.
           </p>
           <div class="verbs">
@@ -93,29 +110,77 @@
           individu, melainkan pada sistem yang belum mewadahi kebutuhan pelajar:
         </p>
         <div class="probs">
-          <article class="prob">
-            <span class="n">1</span>
-            <h3>Tata kelola yang terlalu kaku</h3>
-            <p>
-              Beban menumpuk pada segelintir orang, sehingga yang aktif kelelahan dan yang pasif
-              tidak merasa terikat.
-            </p>
+          <article class="flip" style="--c: var(--nila)">
+            <div class="flip-in">
+              <div class="prob face">
+                <span class="n">1</span>
+                <h3>Tata kelola yang terlalu kaku</h3>
+                <p>
+                  Beban menumpuk pada segelintir orang, sehingga yang aktif kelelahan dan yang pasif
+                  tidak merasa terikat.
+                </p>
+                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
+              </div>
+              <div class="prob face back" aria-hidden="true">
+                <span class="pk">Pilar 1 · Ing Ngarso Sung Tulodho</span>
+                <p>
+                  Prosedur disederhanakan, tugas dibagi lewat kerja kelompok dengan penanggung jawab
+                  langsung, dan data organisasi disatukan.
+                </p>
+                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
+              </div>
+            </div>
+            <button type="button" class="flip-btn" aria-pressed="false">
+              <span class="sr">Lihat jawaban SEMESTA untuk masalah 1: Tata kelola yang terlalu kaku</span>
+            </button>
           </article>
-          <article class="prob">
-            <span class="n">2</span>
-            <h3>Kemandirian yang rapuh</h3>
-            <p>
-              Ketergantungan, baik finansial maupun sikap, membuka celah bagi kepentingan pribadi
-              atau kelompok.
-            </p>
+          <article class="flip" style="--c: var(--magenta)">
+            <div class="flip-in">
+              <div class="prob face">
+                <span class="n">2</span>
+                <h3>Kemandirian yang rapuh</h3>
+                <p>
+                  Ketergantungan, baik finansial maupun sikap, membuka celah bagi kepentingan pribadi
+                  atau kelompok.
+                </p>
+                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
+              </div>
+              <div class="prob face back" aria-hidden="true">
+                <span class="pk">Pilar 2 · Ing Madya Mangun Karso</span>
+                <p>
+                  PPI Turki berdiri independen dan nonpartisan, bersikap objektif dan konstruktif lewat
+                  musyawarah mufakat.
+                </p>
+                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
+              </div>
+            </div>
+            <button type="button" class="flip-btn" aria-pressed="false">
+              <span class="sr">Lihat jawaban SEMESTA untuk masalah 2: Kemandirian yang rapuh</span>
+            </button>
           </article>
-          <article class="prob">
-            <span class="n">3</span>
-            <h3>Mentalitas rendah diri</h3>
-            <p>
-              Banyak pelajar sungkan bergerak di luar lingkaran sesama orang Indonesia, sehingga
-              peluang kolaborasi internasional terlewat.
-            </p>
+          <article class="flip" style="--c: var(--senja)">
+            <div class="flip-in">
+              <div class="prob face">
+                <span class="n">3</span>
+                <h3>Mentalitas rendah diri</h3>
+                <p>
+                  Banyak pelajar sungkan bergerak di luar lingkaran sesama orang Indonesia, sehingga
+                  peluang kolaborasi internasional terlewat.
+                </p>
+                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
+              </div>
+              <div class="prob face back" aria-hidden="true">
+                <span class="pk">Pilar 3 · Tut Wuri Handayani</span>
+                <p>
+                  Komunitas minat dan bakat serta etalase karya pelajar memberi kepercayaan penuh agar
+                  setiap anggota berani bersinar.
+                </p>
+                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
+              </div>
+            </div>
+            <button type="button" class="flip-btn" aria-pressed="false">
+              <span class="sr">Lihat jawaban SEMESTA untuk masalah 3: Mentalitas rendah diri</span>
+            </button>
           </article>
         </div>
         <p class="closing">
@@ -129,7 +194,7 @@
         <span class="k">Visi</span>
         <p class="visi">
           PPI Turki sebagai inkubator pelajar Indonesia yang relevan, egaliter, independen, dan
-          <em>berdaya guna</em>.
+          <em>berdaya guna</em>
         </p>
         <ol class="misi" aria-label="Misi">
           <li>
@@ -170,70 +235,39 @@
         <p class="lead" style="margin-top: 20px">
           Gagasan SEMESTA berpijak pada asas kepemimpinan yang dikembangkan Ki Hadjar Dewantara dan
           Taman Siswa sejak 1922. Trilogi ini adalah kompas tentang
-          bagaimana organisasi pelajar dapat bergerak secara ideal.
+          bagaimana organisasi pelajar dapat bergerak secara ideal
         </p>
         <div class="pillars">
           <article class="pillar" style="--c: var(--nila)">
             <span class="no">Pilar 1 · di depan memberi teladan</span>
             <h3>Ing Ngarso Sung Tulodho</h3>
             <p class="sub">Kelembagaan, kemandirian, dan teladan.</p>
-            <p class="txt">
-              Kemandirian bukan berarti berjalan sendiri, melainkan kemampuan PPI Turki mengenali
-              kebutuhan diri dan anggotanya. Kewenangan adalah alat pengabdian untuk mempermudah
-              urusan orang banyak, bukan simbol kedudukan.
-            </p>
             <ul>
-              <li>Prosedur organisasi yang disederhanakan</li>
-              <li>
-                Tugas berbasis kerja kelompok, dengan penanggung jawab langsung dan evaluasi
-                kontribusi terbuka
-              </li>
-              <li>
-                Basis data terpadu, agar persoalan berulang tidak dimulai dari nol setiap pergantian
-                pengurus
-              </li>
-              <li>
-                Alur advokasi terarah untuk keimigrasian, adaptasi akademik, kesejahteraan, dan hak
-                pelajar
-              </li>
+              <li>Prosedur organisasi yang lebih sederhana</li>
+              <li>Kerja kelompok dengan penanggung jawab jelas</li>
+              <li>Basis data terpadu antarkepengurusan</li>
+              <li>Alur advokasi pelajar yang terarah</li>
             </ul>
           </article>
           <article class="pillar" style="--c: var(--magenta)">
             <span class="no">Pilar 2 · di tengah membangun semangat</span>
             <h3>Ing Madya Mangun Karso</h3>
             <p class="sub">Menumbuhkan keberanian dan mengembalikan marwah gerakan pelajar.</p>
-            <p class="txt">
-              Para pendahulu di Perhimpunan Indonesia menjadikan organisasi pelajar kawah
-              candradimuka perjuangan dengan kepala tegak. Menjadi kritis bukan sikap destruktif,
-              melainkan wujud tanggung jawab intelektual.
-            </p>
             <ul>
-              <li>Posisi PPI Turki yang independen dan nonpartisan</li>
-              <li>Sikap objektif dan konstruktif lewat musyawarah mufakat</li>
-              <li>Ruang aman untuk melatih keberanian intelektual tanpa takut didiskriminasi</li>
-              <li>
-                Berani menginisiasi kerja sama dengan lembaga, dernek, dan komunitas internasional
-              </li>
+              <li>Independen dan nonpartisan</li>
+              <li>Kritis, objektif, dan konstruktif</li>
+              <li>Ruang aman untuk berani berpendapat</li>
+              <li>Kerja sama dengan lembaga, dernek, dan komunitas internasional</li>
             </ul>
           </article>
           <article class="pillar" style="--c: var(--senja)">
             <span class="no">Pilar 3 · di belakang memberi dorongan</span>
             <h3>Tut Wuri Handayani</h3>
             <p class="sub">Budaya organisasi yang humanis dan promosi potensi pelajar.</p>
-            <p class="txt">
-              PPI Turki bisa tetap optimal mencapai target strategisnya sekaligus menghadirkan
-              kenyamanan psikologis bagi setiap orang yang berkontribusi di dalamnya.
-            </p>
             <ul>
-              <li>
-                Organisasi yang berpusat pada manusia: sehat, egaliter, empatik, tanpa budaya feodal
-                dan senioritas
-              </li>
-              <li>Komunitas minat dan bakat untuk mengasah kapasitas pelajar</li>
-              <li>
-                PPI Turki sebagai etalase karya pelajar, agar keahlian mereka dikenal bahkan sebelum
-                lulus
-              </li>
+              <li>Budaya egaliter tanpa feodalisme dan senioritas</li>
+              <li>Komunitas minat dan bakat</li>
+              <li>Etalase karya pelajar Indonesia di Turki</li>
             </ul>
           </article>
         </div>
@@ -419,7 +453,9 @@
             </div>
           </div>
           <h3 class="sub-h">Jejak pengabdian</h3>
+          <p class="tl-hint">Ketuk entri untuk melihat fotonya.</p>
           <ul class="tl" aria-label="Jejak pengabdian"></ul>
+          <span class="note">foto untuk setiap entri ditambahkan di daftar TL pada js/main.js, sebagai bagian ke-4 entri: { img, alt, cap }. Entri tanpa foto menampilkan kotak "Foto menyusul".</span>
           <h3 class="sub-h">Prestasi dan sertifikat</h3>
           <ul class="pr" aria-label="Prestasi dan sertifikat"></ul>
         </div>
@@ -433,14 +469,14 @@
         <h2>Semesta <em>dibangun bersama</em></h2>
         <p class="lead" style="margin-top: 20px">
           Tidak ada cahaya yang bersinar sendirian. Jika gagasan ini mewakili keresahan dan
-          harapanmu, mari ikut bergerak.
+          harapanmu, mari ikut bergerak
         </p>
         <div class="act">
           <div class="act-card">
             <b>Punya pertanyaan atau saran?</b>
             <p>
-              Kirim pertanyaan, kritik, atau saranmu lewat DM Instagram SEMESTA. Pertanyaan
-              yang sering muncul akan kami jawab terbuka di Instagram.
+              Kirim pertanyaan, kritik, atau saranmu lewat DM Instagram dan pertanyaan
+              yang sering muncul akan kami jawab
             </p>
             <!-- GANTI LINK INSTAGRAM: ubah https://www.instagram.com/ di bawah menjadi https://www.instagram.com/NAMA_AKUN/ -->
             <a class="btn btn-p" href="https://www.instagram.com/" target="_blank" rel="noopener"
@@ -455,7 +491,7 @@
             <b>Bagikan ke teman dan grup</b>
             <p>
               Satu pesan di grup angkatan atau grup PPI wilayah bisa menjangkau puluhan pelajar
-              sekaligus.
+              sekaligus
             </p>
             <div class="share">
               <a class="btn btn-p" id="waBtn" href="#" target="_blank" rel="noopener"

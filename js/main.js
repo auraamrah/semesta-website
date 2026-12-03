@@ -42,7 +42,6 @@
       "2019",
       "Juara 1 lomba desain logo se-Jawa dan Bali, perkemahan pramuka di Pondok Pesantren Darul Muttaqin",
     ],
-    ["2023", "Sertifikat bahasa Turki TÖMER"],
     ["2024", "Sertifikat kursus bahasa Arab, Ummul Qura University"],
   ];
 

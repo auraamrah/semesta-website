@@ -4,6 +4,8 @@
 
 SEMESTA adalah kampanye **Muhammad Haikal Azra Tsanie** sebagai calon Ketua PPI Turki periode 2027–2028
 
+🗳️ Pemungutan suara: **1–2 Januari 2027**
+
 🌐 More details on:: https://auraamrah.github.io/semesta-website/
 
 ## Tentang Azra

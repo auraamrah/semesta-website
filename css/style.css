@@ -235,6 +235,46 @@ body::before {
   font-size: 14px;
   color: var(--kabut);
 }
+.vote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 26px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid rgba(244, 168, 26, 0.45);
+  border-radius: 99px;
+  background: rgba(18, 10, 16, 0.55);
+  font-size: 15px;
+  font-weight: 600;
+}
+.vote-k {
+  background: var(--senja);
+  color: var(--malam);
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+}
+.hero-meta .vote,
+.hero-meta .hash {
+  margin-top: 0;
+}
+.hero .who {
+  font-size: 17px;
+  margin-top: 14px;
+}
+.act-card > p b {
+  color: var(--cahaya);
+  font-size: inherit;
+}
+
 /* filosofi */
 .quote {
   font-family: var(--serif);
@@ -1213,5 +1253,61 @@ details:hover {
   .misi li {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+  }
+}
+
+/* ===== Keterbacaan ===== */
+/* ukuran teks terkecil 14px agar tetap nyaman dibaca di ponsel */
+figcaption,
+.gallery figcaption,
+.proof-photo figcaption,
+.fact span,
+.vote-k {
+  font-size: 14px;
+}
+.tl .y {
+  font-size: 14px;
+}
+/* baris nama di hero sedikit lebih terang karena berada di atas berkas cahaya */
+.hero .who {
+  color: rgba(247, 243, 236, 0.86);
+}
+/* misi di ponsel: angka di atas judul, teks memakai lebar penuh */
+@media (max-width: 520px) {
+  .misi li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .misi li::before {
+    font-size: 32px;
+  }
+  .misi li p {
+    grid-column: 1;
+  }
+}
+
+/* mengapa di ponsel: kartu ringkas, angka di samping judul */
+@media (max-width: 520px) {
+  .probs {
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .prob {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 18px;
+  }
+  .prob .n {
+    font-size: 34px;
+    grid-row: span 2;
+  }
+  .prob h3 {
+    margin: 4px 0 0;
+    font-size: 18px;
+  }
+  .closing {
+    margin-top: 24px;
+    font-size: 17px;
   }
 }

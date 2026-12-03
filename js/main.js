@@ -30,4 +30,20 @@ if(sb)sb.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(url);msg.textContent='Tautan disalin. Tinggal tempel di Instagram, Telegram, atau grup mana pun.'}
  catch(e){msg.textContent='Salin tautan ini: '+url}
 });
+// garis linimasa dimulai di titik pertama dan berakhir tepat di titik terakhir
+const tlEl=document.querySelector('.tl');
+if(tlEl&&tlEl.children.length){const ukur=()=>{const r=tlEl.getBoundingClientRect(),y0=tlEl.firstElementChild.querySelector('.y').getBoundingClientRect(),y1=tlEl.lastElementChild.querySelector('.y').getBoundingClientRect();
+ tlEl.style.setProperty('--tl-a',(y0.top+y0.height/2-r.top).toFixed(1)+'px');tlEl.style.setProperty('--tl-b',(r.bottom-(y1.top+y1.height/2)).toFixed(1)+'px')};
+ new ResizeObserver(ukur).observe(tlEl);ukur();if(document.fonts)document.fonts.ready.then(ukur)}
+// animasi muncul saat digulir
+const diam=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!diam&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('anim');
+ const sel='section .k,section h2,.quote,.body>p,.verb,.prob,.closing,.visi,.misi li,.pillar,.proof,#gagasan details,.portrait,.gallery figure,.fact,.act-card,section .lead,#azra p';
+ const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,.essay,.proof,.act-card')||e.matches('.proof,.act-card'));
+ els.forEach(e=>{e.classList.add('rv');const sib=[...e.parentElement.children].filter(x=>x.classList.contains('rv'));e.style.setProperty('--i',Math.min(sib.indexOf(e),5))});
+ const tl=document.querySelector('.tl');if(tl)[...tl.children].forEach((li,i)=>li.style.setProperty('--i',i));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+ els.forEach(e=>io.observe(e));if(tl)io.observe(tl);
+}
 }

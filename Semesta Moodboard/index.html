@@ -1,0 +1,348 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Semesta Moodboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a campaign that should feel hopeful, warm and grown-up, not loud
+   IDEA the existing key visual: separate beams of coloured light crossing in the night, new colour born where they meet
+   PICTURE full-bleed field of translucent beams with the split wordmark in its quiet lower corner
+   COLOUR Malam near-black ground, Cahaya warm white ink, Senja amber leads, Nila + Magenta support, Bata/Jingga accents
+   TYPE Instrument Serif italic for emotional words + Plus Jakarta Sans for everything else
+   LAYOUT hero full screen; then bands: philosophy beside its diagram, moodboard grid, palette row, type, motifs, imagery, website preview, tokens */
+:root{color-scheme:dark;--malam:#120A10;--malam2:#1D1219;--nila:#3A3BD6;--magenta:#C42A78;--bata:#B3172F;--jingga:#EC5B1E;--senja:#F4A81A;--cahaya:#F7F3EC;--kabut:#B9AEB4;--garis:rgba(247,243,236,.14);--serif:"Instrument Serif",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--malam);color:var(--cahaya);font:16px/1.6 var(--sans);overflow-x:clip;margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,46px);max-width:20ch}
+h2 em,.wm em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+h3{font-size:20px}
+p{margin:0}
+.lead{font-size:18px;color:var(--kabut);max-width:62ch}
+.muted{color:var(--kabut)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;overflow:hidden}
+.hero .fig{position:absolute;inset:0}
+.hero .fig svg{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(10deg,rgba(18,10,16,.92) 8%,rgba(18,10,16,.35) 45%,rgba(18,10,16,0) 70%);pointer-events:none}
+.hero-text{position:relative;z-index:2}
+.wm{font-size:clamp(72px,13vw,168px);font-weight:400;letter-spacing:-.04em;line-height:.9}
+.wm em{letter-spacing:-.02em}
+.tag{font-size:clamp(18px,2.2vw,26px);margin-top:14px;font-weight:400}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:var(--kabut);font-size:15px}
+.phil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.phil blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.3}
+.verbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.verbs div{border-top:1px solid var(--garis);padding-top:12px}
+.verbs b{display:block;font-weight:600;font-size:17px}
+.verbs span{font-size:14px;color:var(--kabut)}
+.diagram svg{width:100%;height:auto;display:block}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+.tile{position:relative;border-radius:14px;overflow:hidden;background:var(--malam2)}
+.tile .cap{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--cahaya);background:rgba(18,10,16,.7);padding:3px 10px;border-radius:99px}
+.t-kv{grid-row:span 2}
+.t-kv img{width:100%;height:100%;object-fit:cover;display:block}
+.t-beam{grid-column:span 2;background:linear-gradient(168deg,transparent 22%,rgba(58,59,214,.85) 22%,rgba(58,59,214,.85) 36%,transparent 36%),linear-gradient(-12deg,transparent 48%,rgba(244,168,26,.8) 48%,rgba(244,168,26,.8) 62%,transparent 62%),linear-gradient(8deg,transparent 68%,rgba(196,42,120,.75) 68%,rgba(196,42,120,.75) 80%,transparent 80%),var(--malam)}
+.t-const svg{width:100%;height:100%;display:block}
+.t-type{display:grid;place-items:center;background:var(--cahaya);color:var(--malam)}
+.t-type p{font-size:clamp(40px,5vw,64px);letter-spacing:-.04em;line-height:1}
+.t-type .cap{background:rgba(18,10,16,.85)}
+.t-duo{background:linear-gradient(135deg,var(--nila),var(--magenta) 55%,var(--senja))}
+.t-duo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.35) brightness(.9);mix-blend-mode:multiply}
+.t-glow{background:radial-gradient(120% 90% at 20% 110%,var(--jingga),var(--bata) 35%,var(--malam) 75%)}
+.t-word{grid-column:span 2;display:flex;align-items:center;padding:24px 28px;background:var(--nila)}
+.t-word p{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
+.t-word em{font-family:var(--serif);font-weight:400}
+.t-strip{display:flex}
+.t-strip i{flex:1}
+.palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--garis);background:var(--malam2)}
+.sw .chip{height:150px}
+.sw div:last-child{padding:12px 14px 14px}
+.sw b{display:block;font-size:16px}
+.sw code{font-size:13px;color:var(--kabut);white-space:nowrap}
+.sw p{font-size:13px;color:var(--kabut);margin-top:6px;line-height:1.4}
+.mix{margin-top:20px;height:56px;border-radius:14px;background:linear-gradient(90deg,var(--nila),var(--magenta),var(--bata),var(--jingga),var(--senja))}
+.types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.spec{border:1px solid var(--garis);border-radius:16px;padding:28px}
+.spec .big{font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.03em;margin:14px 0 18px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.scale{margin-top:16px;border-top:1px solid var(--garis)}
+.scale div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--garis)}
+.scale span{font-size:13px;color:var(--kabut);white-space:nowrap}
+.motifs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.motif svg{width:100%;height:auto;aspect-ratio:4/3;display:block;border-radius:14px;background:var(--malam2)}
+.motif h3{margin-top:14px;font-size:17px}
+.motif p{font-size:14px;color:var(--kabut);margin-top:6px}
+.img-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.dolist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.dolist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:15px}
+.dolist li::before{content:"✓";color:var(--senja);font-weight:700}
+.dolist.no li::before{content:"✕";color:var(--kabut)}
+.treat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.treat figure{margin:0}
+.treat .frame{aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative}
+.treat img{width:100%;height:100%;object-fit:cover;display:block}
+.treat figcaption{font-size:13px;color:var(--kabut);margin-top:8px}
+.tr2{background:linear-gradient(160deg,var(--nila),var(--magenta))}
+.tr2 img{filter:grayscale(1) contrast(1.3);mix-blend-mode:screen;opacity:.85}
+.tr3 img{filter:grayscale(1) brightness(.55)}
+.tr3::after{content:"Setara bergerak";position:absolute;left:12px;right:12px;bottom:14px;font-weight:600;font-size:clamp(14px,1.6vw,20px);line-height:1.1}
+.browser{border:1px solid var(--garis);border-radius:18px;overflow:hidden;background:var(--malam)}
+.bar{display:flex;gap:6px;padding:12px 14px;background:var(--malam2);border-bottom:1px solid var(--garis)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--garis)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:18px 28px;font-size:14px}
+.nav .logo{font-size:24px;letter-spacing:-.03em;margin-right:auto}
+.nav .logo em{font-family:var(--serif)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 22px;font:600 15px var(--sans);border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--senja);color:var(--malam)}
+.btn-p:hover{background:#ffbf45}
+.btn-g{border-color:rgba(247,243,236,.4);color:var(--cahaya);background:transparent}
+.btn-g:hover{background:rgba(247,243,236,.08)}
+.btn-s{padding:8px 16px;font-size:13px}
+.mock-hero{position:relative;min-height:380px;display:grid;align-items:end;overflow:hidden}
+.mock-hero .fig{position:absolute;inset:0}
+.mock-hero .fig svg{width:100%;height:100%;display:block}
+.mock-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,10,16,.95) 15%,rgba(18,10,16,.2) 70%)}
+.mock-hero>div:last-child{position:relative;z-index:2;padding:28px}
+.mock-hero h3{font-size:clamp(28px,4vw,48px);max-width:16ch}
+.mock-hero h3 em{font-family:var(--serif);font-weight:400}
+.mock-hero p{color:var(--kabut);margin:12px 0 20px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:28px}
+.pillar{position:relative;border-radius:16px;padding:22px;background:var(--malam2);overflow:hidden;border:1px solid var(--garis)}
+.pillar::before{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:44px;transform:rotate(-24deg);background:var(--c);opacity:.85}
+.pillar small{display:block;font-size:13px;color:var(--kabut);margin-top:56px}
+.pillar h4{margin:4px 0 8px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.15}
+.pillar p{font-size:14px;color:var(--kabut)}
+.tokens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.rules{display:grid;gap:14px}
+.rules div{border-top:1px solid var(--garis);padding-top:12px}
+.rules b{display:block;font-size:16px}
+.rules span{font-size:14px;color:var(--kabut)}
+pre{overflow-x:auto;background:var(--malam2);border:1px solid var(--garis);border-radius:14px;padding:20px;font-size:13px;line-height:1.6;margin:0;color:#e9e1e6}
+.copy{margin-top:12px}
+footer{border-top:1px solid var(--garis);font-size:14px;color:var(--kabut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.palette{grid-template-columns:repeat(4,minmax(0,1fr))}.motifs{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.t-word,.t-beam{grid-column:span 2}}
+@media(max-width:760px){.sec-head,.phil,.types,.img-grid,.tokens{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.pillar small{margin-top:40px}}
+@media(max-width:520px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.verbs{grid-template-columns:minmax(0,1fr)}.nav a:not(.btn){display:none}.sw .chip{height:96px}.scale div{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="hero band">
+  <div class="fig" id="heroFig"></div>
+  <div class="hero-text wrap" style="width:100%">
+    <h1 class="wm">sem<em>esta</em></h1>
+    <p class="tag">Setara bergerak, bersama berdampak</p>
+    <div class="hero-meta"><span>Moodboard dan panduan gaya website</span><span>Kampanye Ketua PPI Turki 2027–2028</span><span>#PemiluPPITurki</span></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap phil">
+    <div>
+      <h2>Banyak cahaya, <em>satu semesta</em></h2>
+      <blockquote style="margin-top:28px">Ruang luas yang menaungi berbagai unsur dengan karakter, potensi, dan perannya masing-masing, yang saling terhubung, saling menjaga, dan saling melengkapi.</blockquote>
+      <p class="lead" style="margin-top:20px">Seluruh bahasa visual diturunkan dari satu gambaran: berkas-berkas cahaya yang berbeda warna saling bersilangan dalam gelap. Setiap berkas tetap utuh dengan warnanya sendiri, tetapi di titik temunya lahir warna baru yang lebih terang. Itulah makna setara bergerak, bersama berdampak.</p>
+      <div class="verbs">
+        <div><b>Menaungi</b><span>Latar malam yang luas memberi ruang bagi setiap unsur.</span></div>
+        <div><b>Memberdayakan</b><span>Setiap berkas punya warna dan arahnya sendiri.</span></div>
+        <div><b>Merawat</b><span>Titik temu dijaga agar warna baru tetap terang.</span></div>
+      </div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 420 380" role="img" aria-label="Tiga berkas cahaya bersilangan, titik temunya menjadi lebih terang">
+        <defs><radialGradient id="core"><stop offset="0" stop-color="#FFF6E0" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></radialGradient></defs>
+        <g style="mix-blend-mode:screen" opacity=".85">
+          <rect x="-60" y="168" width="540" height="46" fill="#3A3BD6" transform="rotate(-28 210 190)"/>
+          <rect x="-60" y="168" width="540" height="46" fill="#C42A78" transform="rotate(8 210 190)"/>
+          <rect x="-60" y="168" width="540" height="46" fill="#F4A81A" transform="rotate(42 210 190)"/>
+        </g>
+        <circle cx="210" cy="190" r="46" fill="url(#core)"/>
+        <g font-family="Plus Jakarta Sans,sans-serif" font-size="14" fill="#F7F3EC" style="paint-order:stroke;stroke:#120A10;stroke-width:4px">
+          <text x="18" y="318">Ing Ngarso Sung Tulodho</text>
+          <text x="402" y="232" text-anchor="end">Ing Madya Mangun Karso</text>
+          <text x="402" y="370" text-anchor="end">Tut Wuri Handayani</text>
+          <text x="210" y="128" text-anchor="middle" fill="#F4A81A">dampak bersama</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--malam2)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Moodboard</h2><p class="lead">Malam yang hangat, sinematik, dan penuh harapan. Gelap sebagai ruang, cahaya sebagai manusia, dan butiran film sebagai tekstur yang membuatnya terasa nyata.</p></div>
+    <div class="board">
+      <div class="tile t-kv"><img src="kv.jpg" alt="Key visual semesta: berkas cahaya bersilangan"><span class="cap">Key visual yang sudah ada</span></div>
+      <div class="tile t-beam"><span class="cap">Berkas cahaya bersilangan</span></div>
+      <div class="tile t-type"><p>sem<em class="serif">esta</em></p><span class="cap">Dua gaya, satu kata</span></div>
+      <div class="tile t-const" id="constTile"><span class="cap">Rasi yang terhubung</span></div>
+      <div class="tile t-duo"><img src="kv.jpg" alt=""><span class="cap">Duotone nila ke senja</span></div>
+      <div class="tile t-word"><p>Setara <em>bergerak</em>,<br>bersama <em>berdampak</em></p></div>
+      <div class="tile t-glow"><span class="cap">Cahaya senja dari bawah</span></div>
+      <div class="tile t-strip"><i style="background:var(--nila)"></i><i style="background:var(--magenta)"></i><i style="background:var(--bata)"></i><i style="background:var(--jingga)"></i><i style="background:var(--senja)"></i><span class="cap">Spektrum</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Palet <em>warna</em></h2><p class="lead">Diambil dari key visual lalu dipertegas. Malam menjadi dasar seluas mungkin, Cahaya untuk teks, Senja memimpin aksi, dan warna lain hadir sebagai berkas, bukan sebagai blok besar.</p></div>
+    <div class="palette" id="palette"></div>
+    <div class="mix" aria-label="Gradasi spektrum semesta"></div>
+    <p class="muted" style="font-size:14px;margin-top:10px">Gradasi spektrum hanya dipakai tipis, misalnya garis pemisah atau bilah progres, agar tidak menelan konten.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--malam2)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tipografi</h2><p class="lead">Wordmark memadukan huruf geometris dan serif miring dalam satu kata. Website meneruskan ide itu: sans yang jernih untuk informasi, serif miring untuk kata yang menyentuh perasaan.</p></div>
+    <div class="types">
+      <div class="spec"><span class="muted">Teks utama dan judul</span><h3 style="font-size:24px;margin-top:6px">Plus Jakarta Sans</h3><p class="big">Aa Bb 27</p><p class="muted">Dirancang oleh studio Indonesia untuk identitas Jakarta, sehingga terasa dekat dengan rumah. Pakai berat 400 untuk teks, 500 untuk penekanan, dan 600 untuk judul.</p></div>
+      <div class="spec"><span class="muted">Aksen emosional</span><h3 style="font-size:24px;margin-top:6px" class="serif">Instrument Serif Italic</h3><p class="big serif">berdampak</p><p class="muted">Hanya untuk satu atau dua kata di judul, kutipan, dan nama pilar. Jangan dipakai untuk paragraf atau tombol.</p></div>
+    </div>
+    <div class="scale">
+      <div><span>Display 72–168</span><p style="font-size:clamp(40px,6vw,72px);letter-spacing:-.04em;line-height:1">sem<em class="serif">esta</em></p></div>
+      <div><span>Judul 32–48</span><p style="font-size:clamp(26px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1">Inkubator pelajar yang <em class="serif" style="font-weight:400">berdaya guna</em></p></div>
+      <div><span>Subjudul 20</span><p style="font-size:20px;font-weight:600">Tiga pilar kepemimpinan</p></div>
+      <div><span>Teks 16–18</span><p style="max-width:62ch">PPI Turki sebagai inkubator pelajar Indonesia yang relevan, egaliter, independen, dan berdaya guna.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Motif</h2><p class="lead">Empat motif yang bisa dipakai berulang di seluruh halaman, semuanya berasal dari gagasan unsur berbeda yang bertemu.</p></div>
+    <div class="motifs" id="motifs"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--malam2)">
+  <div class="wrap img-grid">
+    <div>
+      <h2>Arah <em>foto</em></h2>
+      <p class="lead" style="margin-top:16px">Foto adalah tempat pelajar menjadi tokoh utama. Pilih momen nyata yang menunjukkan kebersamaan dalam perbedaan, lalu satukan semuanya dengan perlakuan warna yang sama.</p>
+      <ul class="dolist">
+        <li>Pelajar Indonesia yang beragam asal daerah, jurusan, dan kotanya, berkegiatan bersama</li>
+        <li>Malam kota Ankara, Istanbul, Konya, dan kota lain dengan lampu jalan dan cahaya hangat</li>
+        <li>Detail tangan, tawa, diskusi, dan kerja tim yang candid</li>
+        <li>Lapisan gelap di bawah teks, atau duotone nila ke magenta</li>
+      </ul>
+      <ul class="dolist no">
+        <li>Foto panggung formal yang kaku atau barisan berpose</li>
+        <li>Stok foto generik dan wajah yang bukan anggota komunitas</li>
+        <li>Filter warna-warni yang berbeda di setiap foto</li>
+      </ul>
+    </div>
+    <div>
+      <div class="treat">
+        <figure><div class="frame"><img src="kv.jpg" alt=""></div><figcaption>Asli</figcaption></figure>
+        <figure><div class="frame tr2"><img src="kv.jpg" alt=""></div><figcaption>Duotone nila–magenta</figcaption></figure>
+        <figure><div class="frame tr3"><img src="kv.jpg" alt=""></div><figcaption>Gelap untuk teks</figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:14px">Contoh perlakuan memakai key visual. Foto pelajar asli bisa diperlakukan dengan cara yang sama.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Nuansa <em>website</em></h2><p class="lead">Pratinjau kasar bagaimana semua unsur bertemu di layar: hero gelap dengan berkas cahaya, tombol pil hangat, dan tiga pilar sebagai kartu yang masing-masing membawa satu berkas warna.</p></div>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <nav class="nav"><span class="logo">sem<em>esta</em></span><a class="muted" href="#">Visi & Misi</a><a class="muted" href="#">Gagasan</a><a class="muted" href="#">Tentang Azra</a><a class="btn btn-p btn-s" href="#">Dukung</a></nav>
+      <div class="mock-hero"><div class="fig" id="mockFig"></div><div><h3>Setara bergerak, bersama <em>berdampak</em></h3><p>Muhammad Haikal Azra Tsanie, calon Ketua PPI Turki 2027–2028.</p><div class="cta"><a class="btn btn-p" href="#">Baca gagasan</a><a class="btn btn-g" href="#">Kenali Azra</a></div></div></div>
+      <div class="pillars">
+        <div class="pillar" style="--c:var(--nila)"><small>Pilar 1</small><h4>Ing Ngarso Sung Tulodho</h4><p>Kelembagaan, kemandirian, dan teladan.</p></div>
+        <div class="pillar" style="--c:var(--magenta)"><small>Pilar 2</small><h4>Ing Madya Mangun Karso</h4><p>Menumbuhkan keberanian dan mengembalikan marwah gerakan pelajar.</p></div>
+        <div class="pillar" style="--c:var(--senja)"><small>Pilar 3</small><h4>Tut Wuri Handayani</h4><p>Budaya organisasi yang humanis dan promosi potensi pelajar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--malam2)">
+  <div class="wrap tokens">
+    <div>
+      <h2>Aturan <em>singkat</em></h2>
+      <div class="rules" style="margin-top:24px">
+        <div><b>Gelap adalah ruang</b><span>Sisakan banyak ruang malam. Konten bernapas, cahaya terasa lebih terang.</span></div>
+        <div><b>Satu aksi, satu warna</b><span>Senja hanya untuk tombol utama dan hal yang paling penting di layar.</span></div>
+        <div><b>Berkas, bukan blok</b><span>Warna pilar muncul sebagai garis cahaya diagonal, bukan latar kartu penuh.</span></div>
+        <div><b>Serif secukupnya</b><span>Maksimal satu frasa serif miring per judul.</span></div>
+        <div><b>Kontras terjaga</b><span>Teks Cahaya di atas Malam, atau Malam di atas Senja. Jangan teks di atas berkas warna.</span></div>
+      </div>
+    </div>
+    <div>
+      <pre id="tok"></pre>
+      <button class="btn btn-g btn-s copy" id="copyBtn" type="button">Salin token CSS</button>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>sem<em class="serif">esta</em> · moodboard v1, Desember 2026</span><span>Sumber: key visual dan dokumen Visi Misi di folder Drive kampanye</span></div>
+</footer>
+
+<script>
+{
+const C={nila:'#3A3BD6',magenta:'#C42A78',bata:'#B3172F',jingga:'#EC5B1E',senja:'#F4A81A',cahaya:'#F7F3EC',kayu:'#A07A5A'};
+const PAL=[['Malam','#120A10','Latar utama, seluas mungkin'],['Nila','#3A3BD6','Berkas pilar 1, tautan'],['Magenta','#C42A78','Berkas pilar 2, sorotan'],['Bata','#B3172F','Aksen hangat, sedikit saja'],['Jingga','#EC5B1E','Aksen, ilustrasi'],['Senja','#F4A81A','Tombol utama, pilar 3'],['Cahaya','#F7F3EC','Teks dan wordmark']];
+document.getElementById('palette').innerHTML=PAL.map(([n,h,r])=>`<div class="sw"><div class="chip" style="background:${h}"></div><div><b>${n}</b><code>${h}</code><p>${r}</p></div></div>`).join('');
+const tok=`:root {
+  /* warna */
+  --malam:   #120A10;  /* latar */
+  --malam-2: #1D1219;  /* permukaan */
+  --cahaya:  #F7F3EC;  /* teks */
+  --kabut:   #B9AEB4;  /* teks sekunder */
+  --nila:    #3A3BD6;
+  --magenta: #C42A78;
+  --bata:    #B3172F;
+  --jingga:  #EC5B1E;
+  --senja:   #F4A81A;  /* aksi utama */
+
+  /* huruf */
+  --font-sans:  "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif; /* italic */
+
+  /* bentuk */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --beam-angle:  -24deg;
+  --beam-blend:  screen;   /* tumpang tindih berkas */
+  --beam-opacity: .6;
+}`;
+document.getElementById('tok').textContent=tok;
+const cb=document.getElementById('copyBtn');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tok);cb.textContent='Tersalin'}catch(e){cb.textContent='Pilih teks di atas untuk menyalin'}setTimeout(()=>cb.textContent='Salin token CSS',2200)});
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const beam=(W,H,a,y,t,col,op)=>{const r=a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r),nx=-dy,ny=dx,L=W+H,cx=W/2,cy=y*H,h=t/2;
+ const p=[[cx-dx*L+nx*h,cy-dy*L+ny*h],[cx+dx*L+nx*h,cy+dy*L+ny*h],[cx+dx*L-nx*h,cy+dy*L-ny*h],[cx-dx*L-nx*h,cy-dy*L-ny*h]];
+ return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${col}" opacity="${op}"/>`};
+const scene=(el,beams,grainId)=>{const draw=()=>{const W=el.clientWidth||800,H=el.clientHeight||600,u=Math.max(H,W*.55);
+ el.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="true"><defs><filter id="${grainId}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter></defs><rect width="100%" height="100%" fill="#120A10"/><g style="mix-blend-mode:screen">${beams.map(b=>beam(W,H,b[0],b[1],b[2]*u,C[b[3]],b[4])).join('')}</g><rect width="100%" height="100%" filter="url(#${grainId})"/></svg>`};
+ const ro=new ResizeObserver(draw);ro.observe(el);draw()};
+scene(document.getElementById('heroFig'),[[-14,.12,.11,'senja',.75],[-9,.27,.13,'nila',.8],[-4,.33,.07,'magenta',.7],[18,.40,.10,'jingga',.7],[-22,.56,.09,'bata',.75],[9,.66,.12,'magenta',.55],[-7,.80,.09,'kayu',.6],[14,.93,.1,'senja',.5]],'g1');
+scene(document.getElementById('mockFig'),[[-12,.18,.12,'nila',.8],[14,.38,.10,'senja',.7],[-20,.52,.08,'magenta',.75],[6,.7,.1,'jingga',.6]],'g2');
+
+const ct=document.getElementById('constTile');const cs=()=>{const W=ct.clientWidth||300,H=ct.clientHeight||190;seed=11;
+ const pts=Array.from({length:16},()=>[rnd()*W,rnd()*H*.85,1+rnd()*2.5]);let ln='';
+ pts.forEach((p,i)=>{pts.slice(i+1).forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<W*.28)ln+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#F7F3EC" stroke-opacity=".22"/>`})});
+ const cols=['#F4A81A','#C42A78','#3A3BD6','#F7F3EC','#EC5B1E'];
+ ct.querySelector('svg')?.remove();ct.insertAdjacentHTML('afterbegin',`<svg width="${W}" height="${H}" aria-hidden="true">${ln}${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${cols[i%5]}"/>`).join('')}</svg>`)};
+const ro2=new ResizeObserver(cs);ro2.observe(ct);cs();
+
+const M=[
+ ['Berkas cahaya','Pita diagonal transparan dengan blend screen. Dipakai di hero, pemisah bagian, dan sudut kartu.',`<g style="mix-blend-mode:screen"><rect x="-40" y="70" width="400" height="34" fill="${C.nila}" opacity=".85" transform="rotate(-18 160 120)"/><rect x="-40" y="110" width="400" height="30" fill="${C.senja}" opacity=".8" transform="rotate(12 160 120)"/><rect x="-40" y="150" width="400" height="26" fill="${C.magenta}" opacity=".75" transform="rotate(-6 160 120)"/></g>`],
+ ['Titik temu','Di tempat dua warna bertumpuk lahir warna baru. Simbol dampak bersama, cocok untuk ikon dan ilustrasi.',`<g style="mix-blend-mode:screen"><circle cx="128" cy="124" r="62" fill="${C.nila}"/><circle cx="192" cy="124" r="62" fill="${C.bata}"/><circle cx="160" cy="80" r="62" fill="${C.senja}" opacity=".85"/></g>`],
+ ['Rasi pelajar','Titik-titik warna yang dihubungkan garis tipis. Untuk peta komunitas, jejaring PPI wilayah, dan latar data.',`${[[50,60],[110,40],[170,90],[240,55],[280,140],[200,180],[120,170],[70,130]].map((p,i,a)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${a[(i+1)%a.length][0]}" y2="${a[(i+1)%a.length][1]}" stroke="#F7F3EC" stroke-opacity=".3"/>`).join('')}${[[50,60],[110,40],[170,90],[240,55],[280,140],[200,180],[120,170],[70,130]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${4+i%3*2}" fill="${[C.senja,C.nila,C.magenta,C.jingga,C.cahaya][i%5]}"/>`).join('')}`],
+ ['Kata terbelah','Satu kata, dua gaya huruf. Perbedaan yang tetap utuh sebagai satu makna.',`<text x="160" y="138" text-anchor="middle" font-size="64" fill="#F7F3EC" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="-2">ber<tspan font-family="Instrument Serif,serif" font-style="italic">sama</tspan></text>`]];
+document.getElementById('motifs').innerHTML=M.map(([t,d,s])=>`<div class="motif"><svg viewBox="0 0 320 240" aria-hidden="true">${s}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+
+</body></html>

@@ -1842,3 +1842,635 @@ details,
     font-size: 15px;
   }
 }
+
+/* ===== Ilustrasi hubungan PPI Turki (bagian Gagasan) ===== */
+.hub {
+  margin-top: 40px;
+  text-align: center;
+}
+.hub-k {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 3vw, 30px);
+  margin-bottom: 14px;
+}
+.hub-fig {
+  position: relative;
+  width: min(100%, 580px);
+  aspect-ratio: 100 / 116;
+  margin: 28px auto 0;
+  container-type: inline-size;
+}
+/* orbit dan garis ke KBRI dibuat dari elemen HTML biasa agar sama di semua peramban.
+   Koordinat dalam persen: lebar 0–100 dan tinggi 0–116; orbit berpusat di (50, 52), jari-jari 44 */
+.hub-ring,
+.hub-line {
+  position: absolute;
+  pointer-events: none;
+}
+.hub-ring {
+  left: 6%;
+  right: 6%;
+  top: calc(8 / 116 * 100%);
+  bottom: calc(20 / 116 * 100%);
+  border: 1.2px solid rgba(var(--cahaya-rgb), 0.35);
+  border-radius: 50%;
+}
+.hub-line {
+  left: calc(50% - 0.6px);
+  width: 1.2px;
+  top: calc(52 / 116 * 100%);
+  bottom: calc(10 / 116 * 100%);
+  background: rgba(var(--cahaya-rgb), 0.35);
+  transform-origin: 50% 0;
+}
+.hub-n {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--cahaya-rgb), 0.45);
+  background: var(--malam);
+  color: var(--cahaya);
+  font: 600 clamp(11px, 2.6cqh, 16px) / 1.2 var(--sans);
+  translate: -50% -50%;
+}
+.hub-c {
+  left: 50%;
+  top: calc(52 / 116 * 100%);
+  width: max(20cqh, 88px);
+  aspect-ratio: 1;
+  background: var(--senja);
+  border-color: var(--senja);
+  color: var(--malam);
+  cursor: pointer;
+  font-size: clamp(12px, 3cqh, 17px);
+}
+.hub-c[aria-expanded="true"] {
+  outline: 2px solid var(--senja);
+  outline-offset: 5px;
+}
+.hub-c:focus-visible {
+  outline: 2px solid var(--cahaya);
+  outline-offset: 5px;
+}
+.hub-a,
+.hub-b,
+.hub-d {
+  width: max(18cqh, 80px);
+  aspect-ratio: 1;
+}
+/* planet tepat di garis orbit (elips yang melebar mengikuti layar): pusat (50, 52), jari-jari 44,
+   pada sudut -90°, 20° dan 160°; posisinya dalam persen lebar dan tinggi sehingga tetap di garis */
+.hub-a {
+  left: 50%;
+  top: calc(8 / 116 * 100%);
+}
+.hub-b {
+  left: 91.3%;
+  top: calc(67 / 116 * 100%);
+}
+.hub-d {
+  left: 8.7%;
+  top: calc(67 / 116 * 100%);
+}
+.hub-e {
+  left: 50%;
+  top: calc(106 / 116 * 100%);
+  width: max(13cqh, 56px);
+  aspect-ratio: 1;
+  font-size: clamp(10px, 2.3cqh, 14px);
+}
+.hub-tip {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--kabut);
+}
+.hub + .pillars,
+.hub ~ .pillars {
+  margin-top: 32px;
+}
+.pillars[hidden] {
+  display: none;
+}
+/* animasi muncul: orbit mengembang, PPI Turki muncul, lalu tiga planet dan KBRI */
+.anim .hub .hub-ring {
+  opacity: 0;
+  scale: 0.55;
+  transition:
+    scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease;
+}
+.anim .hub .hub-line {
+  scale: 1 0;
+  transition: scale 0.4s ease 1.1s;
+}
+.anim .hub .hub-n {
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.3s ease;
+}
+.anim .hub .hub-a {
+  transition-delay: 0.45s;
+}
+.anim .hub .hub-b {
+  transition-delay: 0.6s;
+}
+.anim .hub .hub-d {
+  transition-delay: 0.75s;
+}
+.anim .hub .hub-e {
+  transition-delay: 1.4s;
+}
+.anim .hub.buka .hub-ring,
+.anim .hub.buka .hub-line {
+  opacity: 1;
+  scale: 1;
+}
+.anim .hub.buka .hub-n {
+  scale: 1;
+  opacity: 1;
+}
+.anim .pillars:not([hidden]) .pillar {
+  animation: naik 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim .pillars .pillar:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.anim .pillars .pillar:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* bagian Gagasan dibuka langsung dengan ilustrasi, setinggi satu layar */
+#gagasan {
+  padding-top: 0;
+}
+/* ilustrasi mengisi satu layar penuh (dikurangi menu), bagian berikutnya mulai di bawahnya */
+#gagasan .hub {
+  margin-top: 0;
+  min-height: calc(100svh - 64px);
+  padding-block: 24px;
+  overflow-anchor: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#gagasan .hub-k {
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 400;
+  max-width: none;
+  letter-spacing: 0;
+  margin: 0 0 18px;
+}
+#gagasan .hub-fig {
+  /* tinggi sebesar mungkin agar judul, tombol, gambar, dan petunjuk muat satu layar;
+     lebarnya boleh lebih besar dari tinggi sehingga orbit menjadi elips yang lebar */
+  --h: max(320px, min(100svh - 64px - 255px, 720px, (100vw - 32px) * 1.05));
+  height: var(--h);
+  width: min(100%, var(--h) * 1.75);
+  aspect-ratio: auto;
+  container-type: size;
+  /* ruang untuk lingkaran Komunitas yang menonjol di atas orbit */
+  margin-top: 46px;
+}
+#gagasan .hub ~ .pillars,
+#gagasan .hub ~ .proof {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+/* pengaman: versi lama index.html masih memakai lingkaran SVG; sembunyikan agar tidak tampil sebagai elips penuh */
+.hub-fig > svg {
+  display: none;
+}
+
+/* ===== Kartu LPJ: seluruh kotak "Jejak nyata" adalah tautan ke PDF ===== */
+.proof-lpj {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  color: var(--cahaya);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.proof-lpj:hover {
+  border-color: var(--senja);
+}
+.proof-lpj:focus-visible {
+  outline: 2px solid var(--senja);
+  outline-offset: 4px;
+}
+.proof-lpj .proof-k {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--senja);
+  margin-bottom: 8px;
+}
+.proof-lpj b {
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.proof-lpj p {
+  max-width: 52ch;
+}
+.proof-cta {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--senja);
+  color: var(--malam);
+  font-size: 15px;
+  font-weight: 600;
+}
+.proof-lpj:hover .proof-cta {
+  filter: brightness(1.08);
+}
+@media (max-width: 760px) {
+  .proof-lpj {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof-lpj .proof-photo {
+    grid-column: auto;
+    order: -1;
+  }
+}
+
+/* ===== Foto di linimasa (bisa lebih dari satu) dan galeri "Momen dalam perjalanan" ===== */
+.tl-fotos {
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+}
+.tl-fotos.dua {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 560px;
+}
+.tl-fotos.dua img {
+  aspect-ratio: 4 / 3;
+}
+@media (max-width: 520px) {
+  .tl-fotos.dua {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.momen {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.momen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+/* foto pertama dibuat lebar (dua kolom) dengan rasio 8:3, sehingga tingginya sama dengan foto 4:3 di sebelahnya */
+/* 9 foto: 3 × 3 di laptop; di ponsel (2 kolom) foto pertama dibuat lebar agar tidak ada sisa */
+@media (max-width: 760px) {
+  .momen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .momen-grid figcaption {
+    font-size: 13px;
+  }
+  .momen-grid figure:first-child {
+    grid-column: span 2;
+  }
+  .momen-grid figure:first-child img {
+    aspect-ratio: 8 / 3;
+  }
+}
+.momen-grid figure {
+  margin: 0;
+}
+.momen-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 14px;
+  border: 1px solid var(--garis);
+  display: block;
+}
+.momen-grid figcaption {
+  font-size: 14px;
+  color: var(--kabut);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+/* linimasa tanpa foto: baris biasa, tanpa tombol buka-tutup */
+.tl .tl-row {
+  grid-template-columns: 108px minmax(0, 1fr);
+}
+
+/* ===== Slideshow "Momen dalam perjalanan" (dipasang oleh js/main.js) ===== */
+.momen-bingkai {
+  position: relative;
+  max-width: 860px;
+  margin-top: 16px;
+}
+.momen-grid.momen-show {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  background: rgba(var(--malam2-rgb), 0.6);
+}
+.momen-show::-webkit-scrollbar {
+  display: none;
+}
+.momen-show:focus-visible {
+  outline: 2px solid var(--senja);
+  outline-offset: 3px;
+}
+.momen-show figure {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+}
+.momen-show figure img,
+.momen-show figure:first-child img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+.momen-show figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 48px 22px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 45%);
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+  pointer-events: none;
+}
+.momen-show figure.buka figcaption {
+  opacity: 1;
+  translate: 0 0;
+}
+.momen-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.momen-tap:focus-visible {
+  outline: 2px solid var(--senja);
+  outline-offset: -4px;
+}
+.momen-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--garis);
+  background: rgba(var(--malam-rgb), 0.75);
+  color: var(--cahaya);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.momen-nav.prev {
+  left: 12px;
+}
+.momen-nav.next {
+  right: 12px;
+}
+.momen-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.momen-nav:focus-visible {
+  outline: 2px solid var(--senja);
+  outline-offset: 2px;
+}
+.momen-bawah {
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.momen-hitung {
+  font-size: 14px;
+  color: var(--kabut);
+  font-variant-numeric: tabular-nums;
+}
+.momen-titik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.momen-titik button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.momen-titik button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(var(--cahaya-rgb), 0.3);
+}
+.momen-titik button[aria-current="true"]::before {
+  background: var(--senja);
+}
+.momen-hint {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--kabut);
+}
+@media (max-width: 520px) {
+  .momen-show figure img,
+  .momen-show figure:first-child img {
+    aspect-ratio: 4 / 5;
+  }
+  .momen-show figcaption {
+    font-size: 14px;
+    padding: 40px 16px 16px;
+  }
+  .momen-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+  .momen-nav.prev {
+    left: 6px;
+  }
+  .momen-nav.next {
+    right: 6px;
+  }
+}
+
+/* slideshow di kolom foto Azra (di bawah potret): lebih ringkas */
+.two .momen {
+  margin-top: 22px;
+}
+.two .momen .sub-h {
+  margin-top: 0;
+}
+.two .momen-show figure img,
+.two .momen-show figure:first-child img {
+  aspect-ratio: 4 / 3;
+}
+.two .momen-show figcaption {
+  font-size: 14px;
+  padding: 40px 16px 16px;
+}
+.momen-hitung {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .momen-titik {
+    gap: 0;
+  }
+  .momen-titik button {
+    width: 20px;
+  }
+}
+
+/* ===== Visi interaktif ===== */
+.visi .vk {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.25s ease;
+}
+.visi .vk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--senja);
+  opacity: 0.45;
+  transform-origin: left;
+  transition:
+    opacity 0.25s ease,
+    transform 0.6s ease;
+}
+.visi .vk:hover::after {
+  opacity: 0.85;
+}
+.visi .vk[aria-pressed="true"] {
+  color: var(--senja);
+}
+.visi .vk[aria-pressed="true"]::after {
+  opacity: 1;
+}
+.visi .vk:focus-visible {
+  outline: 2px solid var(--senja);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.anim .visi .vk::after {
+  transform: scaleX(0);
+}
+.anim .visi.nyala .vk::after {
+  transform: scaleX(1);
+}
+.anim .visi.nyala .vk:nth-of-type(2)::after {
+  transition-delay: 0.15s;
+}
+.anim .visi.nyala .vk:nth-of-type(3)::after {
+  transition-delay: 0.3s;
+}
+.anim .visi.nyala .vk:nth-of-type(4)::after {
+  transition-delay: 0.45s;
+}
+.visi-arti {
+  max-width: 640px;
+  min-height: 104px;
+  margin-top: 22px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--garis);
+}
+.visi-arti .visi-hint {
+  color: var(--kabut);
+  font-size: 15px;
+}
+.va-k {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--senja);
+}
+.visi-arti p {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.va-m {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--kabut);
+}
+.va-m:hover {
+  color: var(--cahaya);
+}
+.anim .visi-arti.ganti {
+  animation: va-masuk 0.35s ease;
+}
+@keyframes va-masuk {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.misi li {
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease;
+}
+.misi.ada-sorot li:not(.sorot) {
+  opacity: 0.5;
+}
+.misi li.sorot {
+  background: linear-gradient(90deg, rgba(var(--senja-rgb), 0.1), transparent 75%);
+}

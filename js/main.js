@@ -10,8 +10,7 @@
   };
 
   // ===== Data linimasa "Jejak pengabdian" (sesuai CV Azra) =====
-  // Setiap entri: [tahun, peran, sorot?, foto?]. Foto: { img, alt, cap }.
-  // Entri tanpa foto menampilkan kotak placeholder sampai fotonya ditambahkan.
+  // Setiap entri: [tahun, peran, sorot?]. Foto kegiatan ada di galeri "Momen dalam perjalanan" (index.html).
   const TL = [
     ["2022", "Mulai kuliah di Fakultas Ilahiyat, Ankara University, sebagai penerima beasiswa Türkiye Diyanet Vakfı"],
     ["2023", "Ketua Panitia Penyambutan Mahasiswa Baru PPI Ankara"],
@@ -20,16 +19,7 @@
     ["2024", 'Ketua Pelaksana dan Koordinator "Kajian Inspiratif" bersama Ustadz Hanan Attaki, Ankara'],
     ["Jul–Agu 2024", "Pertukaran pelajar Teologi, Ummul Qura University, Makkah"],
     ["2024–2025", "Wakil Direktur PPI Radio Türkiye"],
-    [
-      "2024–2025",
-      "Ketua PPI Ankara",
-      1,
-      {
-        img: "images/kabinet-aksara-kita.jpg",
-        alt: "Foto bersama pengurus kabinet Aksara Kita PPI Ankara berpakaian hitam, membentuk simbol tangan yang sama.",
-        cap: "Kabinet Aksara Kita, PPI Ankara 2024–2025.",
-      },
-    ],
+    ["2024–2025", "Ketua PPI Ankara", 1],
     ["2025–2026", "Anggota Divisi Hubungan Luar Negeri MUSDAV GENÇ (Uluslararası Müslüman Topluluklarla Dayanışma Vakfı)"],
     ["2026–kini", "Anggota Dewan Pengurus Mavi Kubbe Uluslararası Öğrenciler Derneği"],
   ];
@@ -53,20 +43,10 @@
       /[&<>"']/g,
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
-  document.querySelector(".tl").innerHTML = TL.map(([y, r, h, f], i) => {
-    const row = `<span class="y">${y}</span><span class="r">${esc(r)}</span>`;
-    const isi = f
-      ? `<figure><img src="${f.img}" alt="${esc(f.alt || "")}" loading="lazy" decoding="async"><figcaption>${esc(f.cap || "")}</figcaption></figure>`
-      : `<div class="tl-ph" role="img" aria-label="Foto belum tersedia"><span>Foto menyusul</span></div>`;
-    return `<li class="has-story ${h ? "hi" : ""}"><button class="tl-row tl-btn" type="button" aria-expanded="false" aria-controls="tl-foto-${i}" id="tl-btn-${i}">${row}<span class="tl-plus" aria-hidden="true"></span></button><div class="tl-panel" id="tl-foto-${i}" role="region" aria-labelledby="tl-btn-${i}" hidden>${isi}</div></li>`;
-  }).join("");
-  document.querySelectorAll(".tl-btn").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
-    }),
-  );
+  document.querySelector(".tl").innerHTML = TL.map(
+    ([y, r, h]) =>
+      `<li class="${h ? "hi" : ""}"><div class="tl-row"><span class="y">${y}</span><span class="r">${esc(r)}</span></div></li>`,
+  ).join("");
   const prEl = document.querySelector(".pr");
   if (prEl)
     prEl.innerHTML = PR.map(
@@ -203,6 +183,40 @@
     if (document.fonts) document.fonts.ready.then(ukur);
   }
 
+  // ===== Ilustrasi hubungan PPI Turki: tombol membuka diagram, lingkaran tengah membuka tiga pilar =====
+  const diamRM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hub = document.querySelector(".hub");
+  if (hub) {
+    const buka = hub.querySelector(".hub-open");
+    const fig = document.getElementById("hubFig");
+    const tip = document.getElementById("hubTip");
+    const pusat = hub.querySelector(".hub-c");
+    const pilar = document.getElementById("pilarList");
+    // tanpa JavaScript semuanya tetap terlihat; dengan JavaScript disembunyikan sampai diketuk
+    fig.hidden = tip.hidden = pilar.hidden = true;
+    buka.addEventListener("click", () => {
+      const v = buka.getAttribute("aria-expanded") !== "true";
+      buka.setAttribute("aria-expanded", String(v));
+      buka.textContent = v ? "Sembunyikan ilustrasi" : "Lihat hubungan PPI Turki";
+      fig.hidden = tip.hidden = !v;
+      // menyembunyikan ilustrasi juga menutup tiga pilar yang sedang terbuka
+      if (!v && pusat.getAttribute("aria-expanded") === "true") pusat.click();
+      // kelas .buka dipasang setelah elemen tampil agar animasinya berjalan
+      requestAnimationFrame(() => requestAnimationFrame(() => hub.classList.toggle("buka", v)));
+      // saat dibuka, gulir agar ilustrasi mengisi layar dari atas
+      if (v) hub.scrollIntoView({ behavior: diamRM ? "auto" : "smooth", block: "start" });
+    });
+    pusat.addEventListener("click", () => {
+      const v = pusat.getAttribute("aria-expanded") !== "true";
+      pusat.setAttribute("aria-expanded", String(v));
+      pilar.hidden = !v;
+      tip.textContent = v
+        ? "Ketuk PPI Turki lagi untuk menutup tiga pilar."
+        : "Ketuk PPI Turki untuk melihat tiga pilar gagasan.";
+      if (v) pilar.scrollIntoView({ behavior: diamRM ? "auto" : "smooth", block: "nearest" });
+    });
+  }
+
   // ===== Kartu balik "Mengapa sekarang": depan = masalah, belakang = jawaban SEMESTA =====
   document.querySelectorAll(".flip").forEach((card) => {
     const btn = card.querySelector(".flip-btn");
@@ -244,6 +258,139 @@
     );
     els.forEach((e) => io.observe(e));
     if (tl) io.observe(tl);
+  }
+
+  // ===== Slideshow "Momen dalam perjalanan": satu foto per slide, keterangan muncul saat foto diketuk =====
+  const momen = document.querySelector(".momen-grid");
+  if (momen) {
+    const figs = [...momen.querySelectorAll("figure")];
+    const geser = diamRM ? "auto" : "smooth";
+    momen.classList.add("momen-show");
+    momen.setAttribute("tabindex", "0");
+    momen.setAttribute("role", "region");
+    momen.setAttribute("aria-roledescription", "slideshow");
+    momen.setAttribute("aria-label", "Momen dalam perjalanan");
+    const bingkai = document.createElement("div");
+    bingkai.className = "momen-bingkai";
+    momen.before(bingkai);
+    bingkai.append(momen);
+    const tombol = (cls, label, isi) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = cls;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = isi;
+      return b;
+    };
+    const prev = tombol("momen-nav prev", "Foto sebelumnya", "&#8249;");
+    const next = tombol("momen-nav next", "Foto berikutnya", "&#8250;");
+    bingkai.append(prev, next);
+    const bawah = document.createElement("div");
+    bawah.className = "momen-bawah";
+    const hitung = document.createElement("span");
+    hitung.className = "momen-hitung";
+    hitung.setAttribute("aria-live", "polite");
+    const titik = document.createElement("div");
+    titik.className = "momen-titik";
+    bawah.append(hitung, titik);
+    bingkai.after(bawah);
+    const dots = figs.map((f, i) => {
+      const d = tombol("", `Foto ${i + 1}`, "");
+      d.addEventListener("click", () => ke(i));
+      titik.append(d);
+      return d;
+    });
+    const tutupSemua = () =>
+      figs.forEach((f) => {
+        f.classList.remove("buka");
+        const t = f.querySelector(".momen-tap");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+    figs.forEach((f, i) => {
+      f.setAttribute("aria-label", `${i + 1} dari ${figs.length}`);
+      const cap = f.querySelector("figcaption");
+      if (!cap) return;
+      cap.id = `momen-cap-${i}`;
+      const t = tombol("momen-tap", "Tampilkan keterangan foto", "");
+      t.setAttribute("aria-expanded", "false");
+      t.setAttribute("aria-controls", cap.id);
+      t.addEventListener("click", () => {
+        const v = !f.classList.contains("buka");
+        f.classList.toggle("buka", v);
+        t.setAttribute("aria-expanded", String(v));
+      });
+      f.prepend(t);
+    });
+    let kini = 0;
+    const tandai = () => {
+      hitung.textContent = `${kini + 1} / ${figs.length}`;
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === kini)));
+      prev.disabled = kini === 0;
+      next.disabled = kini === figs.length - 1;
+    };
+    const ke = (i) => {
+      i = Math.max(0, Math.min(figs.length - 1, i));
+      momen.scrollTo({ left: i * momen.clientWidth, behavior: geser });
+    };
+    prev.addEventListener("click", () => ke(kini - 1));
+    next.addEventListener("click", () => ke(kini + 1));
+    momen.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") ke(kini - 1);
+      if (e.key === "ArrowRight") ke(kini + 1);
+    });
+    momen.addEventListener(
+      "scroll",
+      () => {
+        const i = Math.round(momen.scrollLeft / momen.clientWidth);
+        if (i !== kini) {
+          kini = i;
+          tutupSemua();
+          tandai();
+        }
+      },
+      { passive: true },
+    );
+    tandai();
+  }
+
+  // ===== Visi interaktif: ketuk kata kunci untuk membaca maknanya =====
+  const visi = document.querySelector(".visi");
+  const visiArti = document.getElementById("visiArti");
+  if (visi && visiArti) {
+    const ARTI = [
+      ["Relevan", "Berorientasi pada kepentingan pelajar, serta hadir secara kritis, objektif, dan konstruktif terhadap persoalan sosial, pendidikan, dan kemanusiaan.", 2],
+      ["Egaliter", "Budaya organisasi yang berkeadilan dan kekeluargaan, bebas dari budaya feodal, sehingga setiap pelajar punya ruang aman untuk menyampaikan gagasan dan kritik.", 1],
+      ["Independen", "Berintegritas dan nonpartisan, berlandaskan keterbukaan dan musyawarah mufakat.", 2],
+      ["Berdaya guna", "Pemetaan potensi, pendampingan, pelatihan kepemimpinan, dan promosi karya pelajar ke jejaring yang lebih luas, bersama lembaga dan komunitas pelajar Indonesia maupun internasional.", 3],
+    ];
+    const kata = [...visi.querySelectorAll(".vk")];
+    const misiList = document.querySelector(".misi");
+    const misiLi = misiList ? [...misiList.children] : [];
+    const awal = visiArti.innerHTML;
+    const pilih = (i) => {
+      kata.forEach((k, j) => k.setAttribute("aria-pressed", String(j === i)));
+      misiLi.forEach((li, j) => li.classList.toggle("sorot", i >= 0 && j === ARTI[i][2] - 1));
+      if (misiList) misiList.classList.toggle("ada-sorot", i >= 0);
+      if (i < 0) {
+        visiArti.innerHTML = awal;
+      } else {
+        const [k, a, m] = ARTI[i];
+        visiArti.innerHTML = `<span class="va-k">${k}</span><p>${a}</p><a class="va-m" href="#misi-${m}">Dijabarkan dalam misi ${m} &darr;</a>`;
+      }
+      visiArti.classList.remove("ganti");
+      void visiArti.offsetWidth;
+      visiArti.classList.add("ganti");
+    };
+    kata.forEach((k, i) =>
+      k.addEventListener("click", () => pilih(k.getAttribute("aria-pressed") === "true" ? -1 : i)),
+    );
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => e.isIntersecting && (visi.classList.add("nyala"), io.disconnect())),
+        { threshold: 0.6 },
+      );
+      io.observe(visi);
+    } else visi.classList.add("nyala");
   }
 
   // ===== Hitung mundur pemungutan suara (waktu Turki, UTC+3) =====

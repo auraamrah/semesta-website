@@ -193,11 +193,15 @@
       <div class="wrap">
         <span class="k">Visi</span>
         <p class="visi">
-          PPI Turki sebagai inkubator pelajar Indonesia yang relevan, egaliter, independen, dan
-          <em>berdaya guna</em>
+          PPI Turki sebagai inkubator pelajar Indonesia yang <button type="button" class="vk" data-vk="0" aria-pressed="false" aria-controls="visiArti">relevan</button>,
+          <button type="button" class="vk" data-vk="1" aria-pressed="false" aria-controls="visiArti">egaliter</button>, <button type="button" class="vk" data-vk="2" aria-pressed="false" aria-controls="visiArti">independen</button>, dan
+          <button type="button" class="vk" data-vk="3" aria-pressed="false" aria-controls="visiArti"><em>berdaya guna</em></button>
         </p>
+        <div class="visi-arti" id="visiArti" aria-live="polite">
+          <p class="visi-hint">Ketuk kata yang bergaris untuk melihat maknanya.</p>
+        </div>
         <ol class="misi" aria-label="Misi">
-          <li>
+          <li id="misi-1">
             <b>Budaya yang adil dan aman</b>
             <p>
               Membangun budaya organisasi dan sistem yang berkeadilan, kekeluargaan, dan
@@ -206,7 +210,7 @@
               dan kritik.
             </p>
           </li>
-          <li>
+          <li id="misi-2">
             <b>Independen dan berintegritas</b>
             <p>
               Memperkuat independensi PPI Turki sebagai organisasi pelajar yang berintegritas,
@@ -215,7 +219,7 @@
               berlandaskan keterbukaan dan musyawarah mufakat.
             </p>
           </li>
-          <li>
+          <li id="misi-3">
             <b>Memberdayakan dan mempromosikan</b>
             <p>
               Memberdayakan individu dan komunitas pelajar melalui program inkubasi untuk pemetaan
@@ -230,14 +234,30 @@
 
     <section class="band alt" id="gagasan">
       <div class="wrap">
-        <span class="k">Tiga pilar gagasan</span>
-        <h2>Kompas dari <em>Ki Hadjar Dewantara</em></h2>
-        <p class="lead" style="margin-top: 20px">
-          Gagasan SEMESTA berpijak pada asas kepemimpinan yang dikembangkan Ki Hadjar Dewantara dan
-          Taman Siswa sejak 1922. Trilogi ini adalah kompas tentang
-          bagaimana organisasi pelajar dapat bergerak secara ideal
-        </p>
-        <div class="pillars">
+        <div class="hub">
+          <h2 class="hub-k">Ilustrasi hubungan PPI Turki</h2>
+          <button type="button" class="btn btn-g hub-open" aria-expanded="false" aria-controls="hubFig">
+            Lihat hubungan PPI Turki
+          </button>
+          <div class="hub-fig" id="hubFig">
+            <span class="hub-ring" aria-hidden="true"></span>
+            <span class="hub-line" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="hub-n hub-c"
+              aria-expanded="false"
+              aria-controls="pilarList"
+            >
+              PPI Turki
+            </button>
+            <span class="hub-n hub-a">Komunitas</span>
+            <span class="hub-n hub-b">Wilayah</span>
+            <span class="hub-n hub-d">Eksternal</span>
+            <span class="hub-n hub-e">KBRI</span>
+          </div>
+          <p class="hub-tip" id="hubTip">Ketuk PPI Turki untuk melihat tiga pilar gagasan.</p>
+        </div>
+        <div class="pillars" id="pilarList">
           <article class="pillar" style="--c: var(--nila)">
             <span class="no">Pilar 1 · di depan memberi teladan</span>
             <h3>Ing Ngarso Sung Tulodho</h3>
@@ -271,25 +291,20 @@
             </ul>
           </article>
         </div>
-        <div class="proof">
-          <span class="dot" aria-hidden="true">✓</span>
+        <a
+          class="proof proof-lpj"
+          href="dokumen/lpj-bph-ppi-ankara-2024-2025.pdf"
+          target="_blank"
+          rel="noopener"
+        >
           <div>
-            <b>Jejak nyata di PPI Ankara</b>
+            <span class="proof-k">Jejak nyata di PPI Ankara</span>
+            <b>Laporan Pertanggungjawaban BPH PPI Ankara 2024–2025</b>
             <p>
-              Saat menjabat Ketua PPI Ankara, Azra memberi tim media dan dokumentasi kebebasan
-              bereksplorasi dalam membuat konten Instagram. Karya mereka mendapat apresiasi dan
-              sorotan dari pihak eksternal, hingga membuka peluang pekerjaan.
+              Program Kabinet Aksara Kita selama masa kepemimpinan Azra, dari kaleidoskop kegiatan
+              hingga laporan tujuh divisi, tercatat terbuka dalam LPJ ini.
             </p>
-            <a
-              class="proof-link"
-              href="https://www.instagram.com/aksarakita_06/"
-              target="_blank"
-              rel="noopener"
-              >Lihat karya Aksara Kita di Instagram @aksarakita_06 ↗</a
-            ><span class="note"
-              >angka atau contoh karya dari periode PPI Ankara (misalnya pertumbuhan pengikut atau
-              nama mitra) akan membuat kotak ini jauh lebih kuat.</span
-            >
+            <span class="proof-cta">Buka LPJ (PDF, 29 halaman) ↗</span>
           </div>
           <figure class="proof-photo">
             <img
@@ -300,11 +315,9 @@
               decoding="async"
               alt="Foto bersama sekitar tiga puluh pengurus kabinet Aksara Kita PPI Ankara berpakaian hitam, tersenyum dan membentuk simbol tangan yang sama, dengan logo PPI terpancar di layar belakang."
             />
-            <figcaption>
-              Kabinet Aksara Kita, pengurus PPI Ankara pada masa kepemimpinan Azra.
-            </figcaption>
+            <figcaption>Kabinet Aksara Kita, pengurus PPI Ankara 2024–2025.</figcaption>
           </figure>
-        </div>
+        </a>
 
         <details id="gagasan-lengkap">
           <summary>Baca gagasan lengkap</summary>
@@ -404,7 +417,128 @@
             />
             <figcaption>Ankara, kota tempat Azra belajar dan berproses sejak 2022.</figcaption>
           </figure>
-          <div class="gallery">
+          <div class="momen">
+            <h3 class="sub-h">Momen dalam perjalanan</h3>
+            <div class="momen-grid">
+              <figure>
+                <img
+                  src="images/jejak/ebru-pertama.jpg"
+                  width="828"
+                  height="1195"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Azra mengangkat lembaran kertas ebru bermotif bunga tulip bersama seorang pengajar perempuan di meja kerja seni marmer."
+                />
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/arab-ummul-qura-bersama.jpg"
+                  width="1600"
+                  height="731"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sekelompok pelajar berfoto bersama di lobi sebuah gedung kampus."
+                />
+                <figcaption>Bersama pelajar penerima beasiswa pelatihan intensif bahasa Arab, kerja sama Universitas Ankara dan Universitas Umm al-Qura, Makkah.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/arab-ummul-qura-sertifikat.jpg"
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Azra menerima sertifikat dari para pengajar berjubah putih di sebuah ruang pertemuan."
+                />
+                <figcaption>Penyerahan sertifikat kelulusan pelatihan intensif bahasa Arab oleh dewan pengajar Universitas Umm al-Qura.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/kembali-pulang-hanan-attaki.jpg"
+                  width="1200"
+                  height="1600"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Rombongan pelajar Indonesia berfoto di pelataran sebuah masjid besar berkubah di Ankara."
+                />
+                <figcaption>Bersama Ustadz Hanan Attaki dalam program “Kembali Pulang” PPI Ankara, disponsori oleh Koali.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/dialog-peradaban-wahdah-islamiyah.jpg"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Empat pria berfoto di depan layar bertuliskan Dialog Peradaban Islam Kontemporer, dengan lambang Garuda di dinding."
+                />
+                <figcaption>Kolaborasi PPI Ankara bersama Wahdah Islamiyah dalam diskusi peradaban Islam di Istanbul.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/pameran-budaya-ppi-ankara-kbri.jpg"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Enam pelajar berbatik berdiri di depan stan kain tradisional Indonesia."
+                />
+                <figcaption>Pameran kebudayaan PPI Ankara x KBRI dalam acara yang diselenggarakan Yeni Bir Dünya Vakfı.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/pameran-ilahiyat-ankara.jpg"
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Rombongan mahasiswa dan dosen berfoto di galeri pameran dengan karya kaligrafi di dinding."
+                />
+                <figcaption>Bersama guru edebiyat dan kajian Islam dalam pameran karya tradisi Turki-Islam di Fakultas Ilahiyat, Universitas Ankara.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/pameran-seni-turki-islam.jpg"
+                  width="828"
+                  height="1220"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Azra berbatik berdiri bersama seorang pengajar perempuan yang memegang buket bunga, di depan karya kaligrafi yang dipamerkan."
+                />
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/koresponden-metro-tv.jpg"
+                  width="828"
+                  height="1472"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Tangkapan layar siaran Metro TV berjudul Külliye’de Ramazan dengan nama Muhammad Haikal Azra Tsanie sebagai koresponden Turki."
+                />
+                <figcaption>Menjadi koresponden Metro TV untuk siaran “Külliye’de Ramazan” di Ankara.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/ramadan-ppi-ankara-2026.jpg"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Puluhan pelajar Indonesia duduk berkumpul di sebuah aula berpilar kayu."
+                />
+                <figcaption>Bersama PPI Ankara menyambut bulan Ramadan 2026, Ankara.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="images/jejak/kenang-kenangan-mavi-kubbe.jpg"
+                  width="1126"
+                  height="1554"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Azra menyerahkan sebuah lukisan kaligrafi berwarna biru kepada seorang pria di dalam ruangan berpanel kayu."
+                />
+                <figcaption>Penyerahan kenang-kenangan karya kepada presiden Uluslararası Mavi Kubbe Derneği.</figcaption>
+              </figure>
             <figure>
               <img
                 src="images/azra-bersama-pelajar-internasional.jpg"
@@ -427,11 +561,9 @@
               />
               <figcaption>Presentasi Rapat Election & Congress 2025</figcaption>
             </figure>
+            </div>
+            <p class="momen-hint">Ketuk foto untuk membaca keterangannya.</p>
           </div>
-          <span class="note"
-            >potret sudah terpasang. Masih perlu 2–4 foto kegiatan bersama pelajar (suasana ramai,
-            banyak wajah, cahaya hangat) sesuai arah foto di moodboard.</span
-          >
         </div>
         <div>
           <span class="k">Tentang Azra</span>
@@ -453,9 +585,7 @@
             </div>
           </div>
           <h3 class="sub-h">Jejak pengabdian</h3>
-          <p class="tl-hint">Ketuk entri untuk melihat fotonya.</p>
           <ul class="tl" aria-label="Jejak pengabdian"></ul>
-          <span class="note">foto untuk setiap entri ditambahkan di daftar TL pada js/main.js, sebagai bagian ke-4 entri: { img, alt, cap }. Entri tanpa foto menampilkan kotak "Foto menyusul".</span>
           <h3 class="sub-h">Prestasi dan sertifikat</h3>
           <ul class="pr" aria-label="Prestasi dan sertifikat"></ul>
         </div>
@@ -478,13 +608,8 @@
               Kirim pertanyaan, kritik, atau saranmu lewat DM Instagram dan pertanyaan
               yang sering muncul akan kami jawab
             </p>
-            <!-- GANTI LINK INSTAGRAM: ubah https://www.instagram.com/ di bawah menjadi https://www.instagram.com/NAMA_AKUN/ -->
-            <a class="btn btn-p" href="https://www.instagram.com/" target="_blank" rel="noopener"
+            <a class="btn btn-p" href="https://www.instagram.com/01.semestaturkiye" target="_blank" rel="noopener"
               >Tanya lewat Instagram</a
-            >
-            <span class="note"
-              >akun Instagram kampanye belum ada. Tombol ini sementara membuka beranda Instagram;
-              ganti tautannya di index.html (cari "GANTI LINK INSTAGRAM").</span
             >
           </div>
           <div class="act-card">
@@ -509,10 +634,6 @@
             </p>
           </div>
         </div>
-        <span class="note"
-          >tautan pendaftaran pemilih dari panitia, bila sudah ada, bisa ditambahkan sebagai tombol
-          di kartu "Gunakan hak pilihmu" di atas.</span
-        >
       </div>
     </section>
 
@@ -523,8 +644,8 @@
           <p style="margin-top: 8px">Setara bergerak, bersama berdampak</p>
         </div>
         <div>
-          <p>Tim Tothemoon 2026</p>
-          <span class="note">tautan Instagram dan kontak resmi kampanye.</span>
+          <p>With love, Tothemoon Team 2026</p>
+          <p>@01.semestaturkiye</p>
         </div>
       </div>
     </footer>

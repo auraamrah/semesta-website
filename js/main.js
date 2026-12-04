@@ -127,22 +127,6 @@
     [0.06, 0.95, 0.12, -10],
   ]);
 
-  // ===== Tombol tampilkan/sembunyikan catatan developer =====
-  const tg = document.getElementById("tg");
-  const set = (v) => {
-    document.body.classList.toggle("clean", v);
-    tg.textContent = v ? "Tampilkan catatan developer" : "Sembunyikan catatan developer";
-    try {
-      localStorage.setItem("semesta-clean", v ? "1" : "0");
-    } catch (e) {}
-  };
-  let start = false;
-  try {
-    start = localStorage.getItem("semesta-clean") === "1";
-  } catch (e) {}
-  set(start);
-  tg.addEventListener("click", () => set(!document.body.classList.contains("clean")));
-
   // ===== Tombol bagikan (WhatsApp dan menu bagikan) =====
   const url = location.href.split("#")[0];
   const pesan =

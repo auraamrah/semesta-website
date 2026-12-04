@@ -963,34 +963,6 @@ details[open] summary::after {
   font-weight: 400;
   font-size: 24px;
 }
-/* notes */
-.note {
-  display: block;
-  margin-top: 14px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--senja);
-  border: 1px dashed rgba(var(--senja-rgb), 0.6);
-  border-radius: 0;
-  padding: 8px 12px;
-  max-width: 60ch;
-}
-.note::before {
-  content: "Catatan developer · ";
-}
-body.clean .note {
-  display: none;
-}
-.toggle {
-  border-radius: 0;
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 30;
-  background: var(--cahaya);
-  color: var(--malam);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-}
 footer {
   border-top: 1px solid var(--garis);
   font-size: 15px;
@@ -1937,9 +1909,9 @@ details,
 .hub-e {
   left: 50%;
   top: calc(106 / 116 * 100%);
-  width: max(13cqh, 56px);
+  /* sama besar dengan Komunitas, Wilayah, dan Eksternal */
+  width: max(18cqh, 80px);
   aspect-ratio: 1;
-  font-size: clamp(10px, 2.3cqh, 14px);
 }
 .hub-tip {
   margin-top: 18px;
@@ -2028,13 +2000,15 @@ details,
 #gagasan .hub-fig {
   /* tinggi sebesar mungkin agar judul, tombol, gambar, dan petunjuk muat satu layar;
      lebarnya boleh lebih besar dari tinggi sehingga orbit menjadi elips yang lebar */
-  --h: max(320px, min(100svh - 64px - 255px, 720px, (100vw - 32px) * 1.05));
+  --h: max(320px, min(100svh - 64px - 271px, 720px, (100vw - 32px) * 1.05));
   height: var(--h);
   width: min(100%, var(--h) * 1.75);
   aspect-ratio: auto;
   container-type: size;
   /* ruang untuk lingkaran Komunitas yang menonjol di atas orbit */
   margin-top: 46px;
+  /* ruang untuk lingkaran KBRI yang kini sama besar dengan planet lain */
+  margin-bottom: 16px;
 }
 #gagasan .hub ~ .pillars,
 #gagasan .hub ~ .proof {

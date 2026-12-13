@@ -1,655 +1,919 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>SEMESTA · Setara bergerak, bersama berdampak</title>
-    <meta
-      name="description"
-      content="Kampanye Muhammad Haikal Azra Tsanie, calon Ketua PPI Turki 2027–2028. #PemiluPPITurki"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <script>
-      try {
-        if (localStorage.getItem("semesta-tema") === "merdeka")
-          document.documentElement.setAttribute("data-theme", "merdeka");
-      } catch (e) {}
-    </script>
-  </head>
-  <body>
-    <div class="aura" aria-hidden="true"></div>
-    <nav class="nav" aria-label="Menu utama">
-      <a class="logo" href="#beranda">sem<em>esta</em></a>
-      <div class="links">
-        <a href="#filosofi">Filosofi</a><a href="#mengapa">Mengapa</a
-        ><a href="#visi-misi">Visi &amp; Misi</a><a href="#gagasan">Gagasan</a
-        ><a href="#azra">Tentang Azra</a>
-      </div>
-      <div class="theme" role="group" aria-label="Pilih tema warna">
-        <button type="button" data-t="senja" aria-pressed="true"><span>Senja</span></button
-        ><button type="button" data-t="merdeka" aria-pressed="false"><span>Merdeka</span></button>
-      </div>
-      <a class="btn btn-p btn-s" href="#dukung">Dukung</a>
-    </nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semesta</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="claude:search" content="Semesta is a one-page campaign website set in a warm night sky with an About section, photo slideshow and timeline: a starfield, a large 3D Earth that shrinks and glides into the next section as you scroll, and small planets that act as navigation. Visitors read the philosophy, open three fold-down pillars by clicking triangles, and explore an animated planetary orbit diagram of an organisation's relationships. It resembles a scroll-driven space-themed landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120A10;--bg2:#1D1219;--ink:#F7F3EC;--mute:#B9AEB4;--card:#1D1219;--nila:#3A3BD6;--magenta:#C42A78;--senja:#F4A81A;--garis:rgba(247,243,236,.14);--star:#F4A81A;--sun:#F4A81A;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(1100px 700px at 85% 8%,rgba(58,59,214,.24) 0,transparent 60%) fixed,radial-gradient(900px 600px at 0% 75%,rgba(196,42,120,.16) 0,transparent 60%) fixed,var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
+a{color:inherit}
+p{margin:0}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.shadow{text-shadow:0 2px 24px rgba(18,10,16,.9)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
 
-    <header class="hero band" id="beranda">
-      <div class="fig" id="heroFig"></div>
-      <div class="wrap">
-        <h1 class="wm">sem<em>esta</em></h1>
-        <p class="tag">Setara bergerak, bersama berdampak</p>
-        <p class="who">Muhammad Haikal Azra Tsanie · Calon Ketua PPI Turki 2027–2028</p>
-        <div class="hero-meta">
-          <p class="vote">
-            <span class="vote-k">Pemungutan suara</span>
-            <time datetime="2027-01-01">1–2 Januari 2027</time>
-          </p>
-          <p class="hash">#PemiluPPITurki</p>
-        </div>
-        <div class="cd" id="countdown" role="timer" aria-label="Hitung mundur menuju pemungutan suara">
-          <div class="cd-box"><b data-u="d">--</b><span>hari</span></div>
-          <div class="cd-box"><b data-u="h">--</b><span>jam</span></div>
-          <div class="cd-box"><b data-u="m">--</b><span>menit</span></div>
-          <div class="cd-box"><b data-u="s">--</b><span>detik</span></div>
-          <p class="cd-msg" hidden></p>
-        </div>
+<style>
+header{position:sticky;top:16px;z-index:5;padding:0 clamp(16px,4vw,48px)}
+nav{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px;border-radius:18px;background:rgba(29,18,25,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);scrollbar-width:none}
+nav a{flex:1 0 auto;text-align:center;padding:12px 18px;border-radius:13px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+nav{position:relative}
+nav a:hover,nav a:focus-visible{background:rgba(244,168,26,.16);outline:none}
+nav a[aria-current=true]{color:var(--senja)}
+#navLine{position:absolute;left:0;bottom:6px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--nila),var(--magenta),var(--senja));opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s;pointer-events:none}
+</style>
+<header>
+  <nav aria-label="Navigasi utama">
+    <a href="#filosofi">Filosofi</a><a href="#mengapa">Mengapa</a><a href="#hubungan">Gagasan</a><a href="#visi">Visi &amp; Misi</a><a href="#program">Program Unggulan</a><a href="#azra">Tentang Azra</a><span id="navLine" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<main>
+<style>
+.hero{position:relative;text-align:center;padding-top:clamp(56px,9vw,90px)}
+.hero h1{font-size:clamp(68px,13vw,160px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.hero h1 em{letter-spacing:0}
+.tag{font-size:clamp(20px,3vw,34px);margin-top:10px}
+.by{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,30px);color:var(--mute);margin-top:4px}
+.hint{font-size:14px;color:var(--mute);margin-top:22px}
+.pl{position:absolute;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
+.pl:focus-visible{outline:2px solid var(--star);outline-offset:6px}
+.pl span{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);font-size:13px;white-space:nowrap;padding:4px 10px;border-radius:99px;background:rgba(29,18,25,.88);opacity:0;transition:opacity .2s;pointer-events:none}
+.pl:hover span,.pl:focus-visible span{opacity:1}
+.vote{margin-top:20px;font-size:15px;color:var(--mute)}
+.vote time{color:var(--senja);font-weight:600}
+.cd{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px;text-shadow:none}
+.cd-box{min-width:74px;padding:10px 12px 8px;border:1px solid var(--garis);border-radius:12px;background:rgba(18,10,16,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd-box b{display:block;font-size:26px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd-box span{display:block;font-size:14px;color:var(--mute)}
+.cd-msg{font-size:17px;font-weight:600;color:var(--senja);margin:0}
+.cd.selesai .cd-box{display:none}
+@media(max-width:520px){.cd{flex-wrap:nowrap;gap:8px}.cd-box{min-width:0;flex:1;padding:8px 6px}.cd-box b{font-size:22px}}
+#earth1{display:block;width:min(78vw,780px);aspect-ratio:1;margin:clamp(28px,5vw,48px) auto 0;border-radius:50%}
+</style>
+<section class="hero" id="top">
+  <button class="pl" data-planet="0" data-go="#filosofi" style="left:calc(50% - min(31vw,390px));top:clamp(110px,15vw,150px);width:clamp(40px,6vw,80px);aspect-ratio:1" aria-label="Bulan: ke Filosofi"><span>Filosofi</span></button>
+  <button class="pl" data-planet="1" data-go="#mengapa" style="left:calc(50% - 26px);top:clamp(48px,7vw,80px);width:clamp(36px,4vw,54px);aspect-ratio:1" aria-label="Mars: ke Mengapa"><span>Mengapa</span></button>
+  <button class="pl" data-planet="2" data-go="#visi" style="left:calc(50% + min(26vw,320px));top:clamp(110px,15vw,150px);width:clamp(40px,6vw,80px);aspect-ratio:1" aria-label="Neptunus: ke Visi dan Misi"><span>Visi &amp; Misi</span></button>
+  <button class="pl" data-planet="3" data-go="#hubungan" style="right:-40px;top:clamp(150px,20vw,230px);width:clamp(90px,13vw,170px);aspect-ratio:1" aria-label="Saturnus: ke Gagasan"><span>Gagasan</span></button>
+  <button class="pl" data-planet="4" data-go="#program" style="left:-60px;top:clamp(330px,40vw,420px);width:clamp(110px,16vw,220px);aspect-ratio:1" aria-label="Venus: ke Program Unggulan"><span>Program Unggulan</span></button>
+  <div class="wrap shadow">
+    <h1>Sem<em>esta</em></h1>
+    <p class="tag">Setara bergerak, bersama berdampak</p>
+    <p class="by">Muhammad Haikal Azra Tsanie · 01</p>
+    <p class="vote">Pemungutan suara <time datetime="2027-01-01">1–2 Januari 2027</time> · #PemiluPPITurki</p>
+    <div class="cd" id="countdown" role="timer" aria-label="Hitung mundur menuju pemungutan suara">
+      <div class="cd-box"><b data-u="d">--</b><span>hari</span></div>
+      <div class="cd-box"><b data-u="h">--</b><span>jam</span></div>
+      <div class="cd-box"><b data-u="m">--</b><span>menit</span></div>
+      <div class="cd-box"><b data-u="s">--</b><span>detik</span></div>
+      <p class="cd-msg" hidden></p>
+    </div>
+  </div>
+  <div id="earth1" aria-hidden="true"></div>
+</section>
+
+<style>
+.filo{padding:clamp(80px,12vw,160px) 0 clamp(40px,6vw,80px)}
+.filo .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#earth2{width:min(100%,340px);aspect-ratio:1;justify-self:center;border-radius:50%}
+.filo h2{font-size:clamp(40px,6vw,72px);text-align:right}
+.filo h2 em{display:block;font-size:1.02em}
+.filo .lead{margin-top:20px;text-align:right;color:var(--ink);max-width:56ch;margin-left:auto}
+.filo .more{margin-top:clamp(40px,6vw,72px);max-width:62ch;color:var(--mute)}
+.filo .more b{color:var(--ink);font-weight:600}
+@media(max-width:720px){.filo .grid{grid-template-columns:minmax(0,1fr)}.filo h2,.filo .lead{text-align:left}}
+</style>
+<section class="filo" id="filosofi">
+  <div class="wrap">
+    <div class="grid">
+      <div id="earth2" aria-hidden="true"></div>
+      <div class="shadow">
+        <h2>Banyak cahaya,<em>satu semesta</em></h2>
+        <p class="lead">Semesta merupakan gambaran tentang ruang luas yang menaungi berbagai unsur dengan karakteristik, potensi, dan perannya masing-masing. Setiap unsur memiliki keunikan, perbedaan, dan kelebihannya sendiri, tetapi keberadaannya saling terhubung dan membentuk satu kesatuan yang saling menjaga dan melengkapi, hingga menciptakan sesuatu yang berdampak lebih besar dan menyeluruh.</p>
       </div>
-    </header>
+    </div>
+    <p class="more shadow">Begitulah kami memandang PPI Turki. Pelajar Indonesia di Turki datang dari daerah, jurusan, kota, dan latar yang berbeda. Perbedaan itu bukan sesuatu yang perlu diseragamkan, melainkan kekuatan yang perlu diberi ruang. Oleh itu, <b><i>SEMESTA</i></b> adalah tekad untuk menaungi, memberdayakan, dan merawat setiap keunikan di dalam satu kesatuan yang utuh.</p>
+  </div>
+</section>
 
-    <section class="band" id="filosofi">
-      <div class="wrap two">
-        <div>
-          <span class="k">Filosofi</span>
-          <h2>Banyak cahaya, <em>satu semesta</em></h2>
-          <p class="quote">
-            Ruang luas yang menaungi berbagai unsur, masing-masing dengan karakter, potensi, dan
-            perannya sendiri
-          </p>
+<style>
+.why{position:relative;padding:0 0 clamp(80px,10vw,140px);background:linear-gradient(rgba(18,10,16,0),var(--bg2) 120px)}
+.why .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.why h2{font-size:clamp(36px,5vw,56px);padding-top:clamp(60px,8vw,110px)}
+.why h2 em{display:block}
+.why .intro{margin-top:22px;max-width:44ch}
+.why h3{font-size:16px;font-style:italic;font-weight:700;margin-top:28px}
+.why .txt p.d{color:var(--mute);max-width:44ch;margin-top:6px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:-36px;align-self:start}
+.pill:nth-child(1){--rgb:58,59,214;--t:#F7F3EC}.pill:nth-child(2){--rgb:196,42,120;--t:#F7F3EC}.pill:nth-child(3){--rgb:244,168,26;--t:#120A10}
+.pill{display:flex;flex-direction:column;align-items:stretch}
+.pill{position:relative}
+.tri{position:absolute;left:0;right:0;top:0;height:72px;z-index:2;border:0;padding:0;background:none;cursor:pointer;border-radius:14px 14px 0 0}
+.tri:focus-visible{outline:2px solid var(--star);outline-offset:4px}
+.tri::after{content:"";position:absolute;left:50%;bottom:18px;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;color:var(--t);transform:translateX(-50%) rotate(45deg);transition:transform .5s}
+.tri[aria-expanded=true]::after{transform:translateX(-50%) translateY(6px) rotate(225deg)}
+.panel{height:clamp(420px,52vw,560px);background:linear-gradient(160deg,rgba(var(--rgb),.78),rgba(var(--rgb),.42) 70%,rgba(var(--rgb),.3));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.28);color:var(--t);border-radius:14px;clip-path:inset(0 0 calc(100% - 72px) 0 round 14px);transition:clip-path .9s cubic-bezier(.7,0,.2,1),box-shadow .4s;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:84px 10px 22px;overflow:hidden;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 30px rgba(255,255,255,.06),0 0 40px -10px rgba(var(--rgb),.9)}
+.panel::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 38%);pointer-events:none}
+.panel>*{position:relative}
+.pill:hover .panel:not(.open){clip-path:inset(0 0 calc(100% - 84px) 0 round 14px)}
+.panel.open{clip-path:inset(0 0 0 0 round 14px)}
+.panel p{font-size:14px;line-height:1.5;opacity:0;transform:translateY(-12px);transition:opacity .4s .55s,transform .5s .55s;text-align:center;max-width:22ch;margin-bottom:auto}
+.panel.open p{opacity:1;transform:none}
+.panel b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(18px,2vw,24px);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:820px){.why .grid{grid-template-columns:minmax(0,1fr)}.pillars{margin-top:0;order:-1;padding-top:60px}.why h2{padding-top:24px}.panel b{writing-mode:horizontal-tb;transform:none}.panel{height:auto;min-height:260px}}
+</style>
+<section class="why" id="mengapa">
+  <div class="wrap grid">
+    <div class="txt">
+      <h2>Berangkat dari <em>keresahan bersama</em></h2>
+      <p class="intro">Minat pelajar terhadap organisasi PPI di Turki terus menurun, namun masalahnya bukan pada individu, melainkan pada sistem yang belum mewadahi kebutuhan pelajar.</p>
+      <h3>Tata Kelola yang Rapuh</h3>
+      <p class="d">Beban menumpuk pada segelintir orang sehingga yang aktif kelelahan, dan orang yang pasif merasa tidak terikat pada tanggung jawab.</p>
+      <h3>Kemandirian yang Rapuh</h3>
+      <p class="d">Ketergantungan, baik finansial maupun sikap, membuka celah bagi kepentingan pribadi atau kelompok.</p>
+      <h3>Mentalitas Rendah Diri</h3>
+      <p class="d">Banyak pelajar sungkan bergerak di luar lingkaran sesama orang Indonesia, sehingga peluang kolaborasi internasional terlewat.</p>
+    </div>
+    <div>
+      <div class="pillars" id="pillars"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.orbit{padding:clamp(80px,10vw,140px) 0;background:var(--bg2)}
+.orbit h2{text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(36px,5vw,52px)}
+.orbit .sub{text-align:center;color:var(--mute);margin-top:10px}
+.stage{position:relative;max-width:1000px;margin:clamp(20px,4vw,40px) auto 0;aspect-ratio:16/11}
+#orbitCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.lbl{position:absolute;transform:translate(-50%,0);border:0;background:rgba(18,10,16,.82);color:var(--ink);font:600 14px var(--sans);padding:6px 12px;border-radius:99px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-height:32px}
+.lbl[aria-pressed=true]{background:var(--senja);color:#120A10}
+.lbl:focus-visible{outline:2px solid var(--star);outline-offset:3px}
+.info{max-width:640px;margin:18px auto 0;text-align:center;min-height:5.2em}
+.info b{font-size:20px;display:block}
+.info .rk{display:block;color:var(--senja);font-size:15px;font-weight:600;margin-top:2px}
+.info.on{max-width:720px}
+.info p{color:var(--mute);margin-top:6px}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1100px;margin:24px auto 0}
+.tiga[hidden]{display:none}
+.pilar{position:relative;overflow:hidden;border-radius:16px;padding:24px;background:rgba(18,10,16,.55);border:1px solid var(--garis);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(247,243,236,.1),0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*120ms)}
+.tiga.in .pilar{opacity:1;transform:none}
+.pilar::before{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:44px;transform:rotate(-24deg);background:var(--c);opacity:.85}
+.pilar .no{display:block;font-size:14px;color:var(--mute);margin-top:44px}
+.pilar h3{margin:6px 0 8px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.15}
+.pilar .ps{font-size:15px;color:var(--ink)}
+.pilar ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pilar li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px;color:var(--mute);line-height:1.45}
+.pilar li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:7px}
+@media(max-width:820px){.tiga{grid-template-columns:minmax(0,1fr)}}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px;margin:clamp(48px,6vw,80px) auto 0;padding:clamp(22px,3vw,36px);border-radius:22px;border:1px solid var(--garis);background:rgba(18,10,16,.55);box-shadow:inset 0 1px 0 rgba(247,243,236,.1),0 20px 50px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.proof::before{content:"";position:absolute;left:-50px;top:26px;width:240px;height:30px;transform:rotate(-22deg);background:var(--senja);opacity:.85;mix-blend-mode:screen;pointer-events:none}
+.proof h3{font-size:clamp(26px,3vw,36px);margin-top:28px}
+.proof h3 em{font-family:var(--serif);font-style:italic;font-weight:400}
+.proof .pk{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.proof p{margin-top:14px;color:var(--ink)}
+.btnp{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 24px;border-radius:99px;background:var(--senja);color:#120A10;font-weight:600;font-size:15px;text-decoration:none;min-height:44px}
+.btnp:hover{background:#ffbf45}
+.btnp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.proof figure{margin:0}
+.tl .proof{grid-column:2;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;margin:10px 0 6px;padding:14px;border-radius:14px;background:rgba(247,243,236,.04);box-shadow:none}
+.tl .proof::before{display:none}
+.tl .proof>div{order:2}
+.tl .proof figure{order:1}
+.tl .proof figcaption{display:none}
+.tl .proof img{aspect-ratio:1;border-radius:10px}
+.tl .proof h3{font-size:17px;font-weight:600;margin-top:0}
+.tl .proof h3 em{font-family:inherit;font-style:normal;font-weight:600}
+.tl .proof .pk{font-size:13px;margin-top:2px}
+.tl .proof p{font-size:14px;color:var(--mute);margin-top:8px}
+.tl .proof .btnp{margin-top:10px;padding:8px 16px;min-height:38px;font-size:14px;background:transparent;color:var(--senja);border:1px solid rgba(244,168,26,.6)}
+.tl .proof .btnp:hover{background:rgba(244,168,26,.12)}
+@media(max-width:520px){.tl .proof{grid-template-columns:minmax(0,1fr)}.tl .proof img{aspect-ratio:16/9}}
+.proof img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--garis)}
+.proof figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:820px){.proof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.lbl{font-size:12px;padding:4px 9px}}
+</style>
+<section class="orbit" id="hubungan">
+  <div class="wrap">
+    <h2>hubungan PPI Turki</h2>
+    <p class="sub">Setiap unsur beredar di orbitnya sendiri, tetap terikat pada satu pusat.</p>
+    <div class="stage" id="stage"><canvas id="orbitCanvas" aria-label="Diagram orbit hubungan PPI Turki dengan Komunitas, Wilayah, KBRI, dan Eksternal"></canvas></div>
+    <div class="info" id="info" aria-live="polite"></div>
+    <div class="tiga" id="tiga" hidden>
+      <article class="pilar" style="--c:var(--nila);--i:0"><span class="no">Pilar 1 · di depan memberi teladan</span><h3>Ing Ngarso Sung Tulodho</h3><p class="ps">Kelembagaan, kemandirian, dan teladan.</p><ul><li>Prosedur organisasi yang lebih sederhana</li><li>Kerja kelompok dengan penanggung jawab jelas</li><li>Basis data terpadu antarkepengurusan</li><li>Alur advokasi pelajar yang terarah</li></ul></article>
+      <article class="pilar" style="--c:var(--magenta);--i:1"><span class="no">Pilar 2 · di tengah membangun semangat</span><h3>Ing Madya Mangun Karso</h3><p class="ps">Menumbuhkan keberanian dan mengembalikan marwah gerakan pelajar.</p><ul><li>Independen dan nonpartisan</li><li>Kritis, objektif, dan konstruktif</li><li>Ruang aman untuk berani berpendapat</li><li>Kerja sama dengan lembaga, dernek, dan komunitas internasional</li></ul></article>
+      <article class="pilar" style="--c:var(--senja);--i:2"><span class="no">Pilar 3 · di belakang memberi dorongan</span><h3>Tut Wuri Handayani</h3><p class="ps">Budaya organisasi yang humanis dan promosi potensi pelajar.</p><ul><li>Budaya egaliter tanpa feodalisme dan senioritas</li><li>Komunitas minat dan bakat</li><li>Etalase karya pelajar Indonesia di Turki</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.vm{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(var(--bg2),var(--bg))}
+.vm blockquote{margin:0 auto;max-width:900px;text-align:center;font-family:var(--serif);font-size:clamp(30px,4.2vw,48px);line-height:1.15}
+.vm .k{display:block;text-align:center;margin-top:14px;font-size:20px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(60px,8vw,110px)}
+.card{background:var(--card);border-radius:18px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-60px;top:-60px;background:radial-gradient(circle at 35% 35%,var(--c),transparent 70%);opacity:.55}
+.card h3{font-size:clamp(24px,2.4vw,30px);position:relative}
+.card p{color:var(--mute);margin-top:14px;font-size:15px;position:relative}
+</style>
+<section class="vm" id="visi">
+  <div class="wrap">
+    <blockquote>PPI Turki sebagai inkubator pelajar Indonesia yang relevan, egaliter, independen, dan <em>berdaya guna</em></blockquote>
+    <span class="k">Visi</span>
+    <div class="cards">
+      <article class="card" style="--c:#3A3BD6"><h3>Budaya yang adil dan aman</h3><p>Membangun budaya organisasi dan sistem yang berkeadilan, kekeluargaan, dan berkesinambungan, dengan lingkungan kerja yang sehat, saling menghargai, dan bebas dari budaya feodal, sebagai ruang aman bagi setiap pelajar untuk menyampaikan gagasan dan kritik.</p></article>
+      <article class="card" style="--c:#C42A78"><h3>Independen dan berintegritas</h3><p>Memperkuat independensi PPI Turki sebagai organisasi pelajar yang berintegritas, nonpartisan, dan berorientasi pada kepentingan pelajar, dengan bersikap kritis, objektif, dan konstruktif terhadap persoalan sosial, pendidikan, dan kemanusiaan, berlandaskan keterbukaan dan musyawarah mufakat.</p></article>
+      <article class="card" style="--c:#F4A81A"><h3>Memberdayakan <em>dan</em> mempromosikan</h3><p>Memberdayakan individu dan komunitas pelajar melalui program inkubasi untuk pemetaan potensi, pendampingan, pelatihan kepemimpinan, dan promosi karya ke jejaring yang lebih luas, berkolaborasi dengan lembaga atau komunitas pelajar Indonesia dan internasional.</p></article>
+    </div>
+    <span class="k" style="margin-top:22px">Misi</span>
+  </div>
+</section>
+
+<style>
+.prog{padding:clamp(80px,10vw,140px) 0;background:var(--bg2);position:relative;overflow:hidden}
+.prog h2{font-size:clamp(36px,5vw,52px)}
+.prog .intro2{color:var(--mute);max-width:60ch;margin-top:14px}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.pg{position:relative;overflow:hidden;border-radius:20px;padding:clamp(24px,3vw,40px);background:rgba(18,10,16,.6);border:1px solid var(--garis);box-shadow:inset 0 1px 0 rgba(247,243,236,.1),0 20px 50px rgba(0,0,0,.3)}
+.pg::before{content:"";position:absolute;right:-60px;top:-34px;width:260px;height:54px;transform:rotate(-24deg);background:var(--c);opacity:.9;mix-blend-mode:screen}
+.pg::after{content:"";position:absolute;right:-70px;top:34px;width:220px;height:14px;transform:rotate(-24deg);background:var(--c2);opacity:.7;mix-blend-mode:screen}
+.pg .num{display:block;font-size:14px;color:var(--mute);margin-top:40px}
+.pg h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:.01em;margin-top:6px;line-height:1.1}
+.pg .tg{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,28px);color:var(--c);margin-top:6px;line-height:1.2}
+.pg p.b{margin-top:16px;color:var(--ink)}
+.pg p.b+p.b{margin-top:12px}
+.goal{margin-top:22px;padding:16px 18px;border-radius:14px;border-left:3px solid var(--c);background:rgba(247,243,236,.05)}
+.goal b{display:block;font-size:14px;color:var(--c);margin-bottom:4px}
+.goal span{font-size:15px;color:var(--ink)}
+.js .pg{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .pg:nth-child(2){transition-delay:.15s}.js .pg:nth-child(3){transition-delay:.3s}.js .pg:nth-child(4){transition-delay:.45s}
+.pg.sm h3{font-size:clamp(20px,2vw,24px)}
+.pg.sm .num{margin-top:32px}
+.js .progs.in .pg{opacity:1;transform:none}
+@media(max-width:820px){.progs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="prog" id="program">
+  <div class="wrap">
+    <h2>Program <em>unggulan</em></h2>
+    <p class="intro2">Program untuk mewujudkan semesta yang menaungi, memberdayakan, dan merawat setiap potensi pelajar Indonesia di Turki.</p>
+    <div class="progs" id="progs">
+      <article class="pg" style="--c:#C42A78;--c2:#F4A81A">
+        <span class="num">Program 1</span>
+        <h3>SEMESTA COMMUNITY HUB</h3>
+        <p class="tg">Satu Ekosistem, Beragam Potensi</p>
+        <p class="b">Program pengembangan komunitas minat dan bakat yang terintegrasi di seluruh wilayah Turki. Program ini akan menjadi ruang bagi mahasiswa Indonesia dengan minat yang sama, seperti olahraga, seni, musik, tari, fotografi, dan bidang kreatif lainnya, untuk saling terhubung tanpa dibatasi domisili.</p>
+        <p class="b">Melalui satu jaringan komunitas bersama, mahasiswa dapat menemukan rekan berkegiatan di kota lain, membangun kolaborasi, hingga menyelenggarakan kegiatan bersama seperti pameran seni, pertunjukan budaya, dan kompetisi.</p>
+        <div class="goal"><b>Tujuan program</b><span>Menghapus sekat geografis/wilayah, memperluas jejaring pertemanan, serta menyediakan ruang aktualisasi dan apresiasi bagi potensi pelajar Indonesia di Turki.</span></div>
+      </article>
+      <article class="pg" style="--c:#6E6FF0;--c2:#C42A78">
+        <span class="num">Program 2</span>
+        <h3>SEMESTA SCHOOL OF DIPLOMACY</h3>
+        <p class="tg">Build Confidence, Connect Beyond Borders</p>
+        <p class="b">Program inkubasi kapasitas diplomasi dan komunikasi internasional bagi mahasiswa yang memiliki ketertarikan dalam membangun jejaring dan kemitraan eksternal. Melalui mentoring dan pendampingan secara daring maupun luring, peserta akan mendapatkan pelatihan bahasa Inggris dan Turki, public speaking, negosiasi, komunikasi lintas budaya, serta strategi membangun relasi dengan institusi dan komunitas internasional.</p>
+        <p class="b">Program ini akan difasilitasi PPI Turki melalui penyediaan mentor dan pendampingan yang disesuaikan dengan kebutuhan tiap peserta di berbagai wilayah.</p>
+      </article>
+      <article class="pg sm" style="--c:#F4A81A;--c2:#EC5B1E">
+        <span class="num">Program 3</span>
+        <h3>ACADEMIC SHARING NETWORK</h3>
+        <p class="b">Forum berbagi pengalaman antarmahasiswa lintas jenjang dan universitas, termasuk strategi perkuliahan, beasiswa, riset, dan adaptasi akademik di Turki.</p>
+      </article>
+      <article class="pg sm" style="--c:#EC5B1E;--c2:#6E6FF0">
+        <span class="num">Program 4</span>
+        <h3>STUDENT RESEARCH FORUM</h3>
+        <p class="b">Forum presentasi dan diskusi hasil penelitian mahasiswa Indonesia dari berbagai disiplin ilmu untuk membangun tradisi intelektual dan keberanian berpendapat.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.azra{padding:clamp(80px,10vw,140px) 0;background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{position:relative;margin:0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--garis);background:var(--bg2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.portrait::before,.portrait::after{content:"";position:absolute;transform:rotate(-22deg);mix-blend-mode:screen;z-index:1;pointer-events:none}
+.portrait::before{left:-40px;top:22px;width:240px;height:34px;background:var(--senja);opacity:.85}
+.portrait::after{left:-50px;top:70px;width:200px;height:12px;background:var(--magenta);opacity:.6}
+.portrait figcaption{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;font-size:14px;background:rgba(18,10,16,.72);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sub-h{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin:36px 0 0}
+.momen{margin-top:22px}
+.momen .sub-h{margin-top:0}
+.frame{position:relative;margin-top:14px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--garis);border-radius:16px;background:rgba(29,18,25,.6)}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{outline:2px solid var(--senja);outline-offset:3px}
+.slides figure{position:relative;flex:0 0 100%;scroll-snap-align:center;margin:0}
+.slides img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:rgba(0,0,0,.25)}
+.slides figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;font-size:14px;line-height:1.5;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8) 45%);opacity:0;translate:0 10px;transition:opacity .3s,translate .3s;pointer-events:none}
+.slides figure.buka figcaption{opacity:1;translate:0 0}
+.tap{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
+.tap:focus-visible{outline:2px solid var(--senja);outline-offset:-4px}
+.nv{position:absolute;top:50%;z-index:2;width:44px;height:44px;translate:0 -50%;display:grid;place-items:center;border-radius:50%;border:1px solid var(--garis);background:rgba(18,10,16,.75);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.nv.prev{left:10px}.nv.next{right:10px}
+.nv:disabled{opacity:.3;cursor:default}
+.nv:focus-visible{outline:2px solid var(--senja);outline-offset:2px}
+.bawah{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.hit{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap}
+.dots button{width:20px;height:24px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(247,243,236,.3)}
+.dots button[aria-current=true]::before{background:var(--senja)}
+.hint2{margin-top:4px;font-size:14px;color:var(--mute)}
+.k2{display:block;color:var(--senja);font-size:14px;font-weight:600;margin-bottom:10px}
+.azra h2{font-size:clamp(36px,5vw,52px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.fact{border:1px solid var(--garis);border-radius:14px;padding:16px;background:rgba(29,18,25,.55)}
+.fact span{display:block;font-size:14px;color:var(--mute)}
+.fact b{font-size:15px;font-weight:600;line-height:1.35;display:block;margin-top:4px}
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:var(--a,8px);bottom:var(--b,8px);width:2px;background:linear-gradient(var(--nila),var(--magenta),var(--senja));transform-origin:top;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.tl li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:0 16px;padding:9px 0;align-items:baseline}
+.tl li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--ink);position:relative;top:1px}
+.tl li.hi::before{background:var(--senja);border-color:var(--senja)}
+.row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;align-items:baseline}
+.tl .y,.pr .y{font-size:14px;color:var(--senja);font-weight:600;white-space:nowrap}
+.tl .r{font-size:16px;line-height:1.45}
+.tl li.hi .r{font-weight:600}
+.pr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.pr li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;padding:12px 16px;border:1px solid var(--garis);border-radius:12px;background:rgba(18,10,16,.45);align-items:baseline}
+.pr .r{font-size:15px;line-height:1.45}
+.js .tl:not(.in)::before{transform:scaleY(0)}
+.js .tl li{opacity:0;transform:translateX(-14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*120ms + .15s)}
+.js .tl.in li{opacity:1;transform:none}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row,.pr li{grid-template-columns:minmax(0,1fr);gap:2px}.slides img{aspect-ratio:4/5}.nv{width:38px;height:38px;font-size:24px}.nv.prev{left:6px}.nv.next{right:6px}}
+</style>
+<section class="azra" id="azra">
+  <div class="wrap two">
+    <div>
+      <figure class="portrait">
+        <img src="images/azra-potret-ankara.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="Azra berdiri tersenyum tipis di sebuah teras di Ankara pada sore hari, mengenakan jaket hijau zaitun, dengan Benteng Ankara dan atap-atap merah kota tua di latar belakang.">
+        <figcaption>Ankara, kota tempat Azra belajar dan berproses sejak 2022.</figcaption>
+      </figure>
+      <div class="momen">
+        <h3 class="sub-h">Momen dalam perjalanan</h3>
+        <div class="frame">
+          <div class="slides" id="slides" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="Momen dalam perjalanan"></div>
+          <button class="nv prev" id="prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+          <button class="nv next" id="next" type="button" aria-label="Foto berikutnya">&#8250;</button>
         </div>
-        <div class="body">
-          <p>
-            <u>Semesta</u> merupakan gambaran tentang ruang luas yang menaungi berbagai unsur dengan
-            karakteristik, potensi, dan perannya masing-masing. Setiap unsur memiliki keunikan,
-            perbedaan, dan kelebihannya sendiri, tetapi keberadaannya saling terhubung dan membentuk
-            satu kesatuan yang saling menjaga dan melengkapi, hingga menciptakan sesuatu yang
-            berdampak lebih besar dan menyeluruh.
-          </p>
-          <p>
-            Begitulah kami memandang PPI Turki. Pelajar Indonesia di Turki datang dari daerah,
-            jurusan, kota, dan latar yang berbeda. Perbedaan itu bukan sesuatu yang perlu
-            diseragamkan, melainkan kekuatan yang perlu diberi ruang. Oleh itu, <b><i>SEMESTA</i></b> adalah tekad untuk
-            menaungi, memberdayakan, dan merawat setiap keunikan di dalam satu kesatuan yang utuh.
-          </p>
-          <div class="verbs">
-            <div class="verb" style="--c: var(--nila)">
-              <b>Menaungi</b
-              ><span>Memberi ruang yang aman bagi setiap pelajar untuk hadir dan bersuara.</span>
-            </div>
-            <div class="verb" style="--c: var(--magenta)">
-              <b>Memberdayakan</b
-              ><span>Memberi kesempatan agar setiap potensi tumbuh sesuai perannya.</span>
-            </div>
-            <div class="verb" style="--c: var(--senja)">
-              <b>Merawat</b><span>Menjaga kebersamaan agar dampaknya berkelanjutan.</span>
-            </div>
-          </div>
-        </div>
+        <div class="bawah"><span class="hit" id="hit" aria-live="polite"></span><div class="dots" id="dots"></div></div>
+        <p class="hint2">Ketuk foto untuk membaca keterangannya.</p>
       </div>
-    </section>
-
-    <section class="band alt" id="mengapa">
-      <div class="wrap">
-        <span class="k">Mengapa sekarang</span>
-        <h2>Berangkat dari <em>keresahan bersama</em></h2>
-        <p class="lead" style="margin-top: 20px">
-          Minat pelajar terhadap organisasi PPI di Turki terus menurun namun masalahnya bukan pada
-          individu, melainkan pada sistem yang belum mewadahi kebutuhan pelajar:
-        </p>
-        <div class="probs">
-          <article class="flip" style="--c: var(--nila)">
-            <div class="flip-in">
-              <div class="prob face">
-                <span class="n">1</span>
-                <h3>Tata kelola yang terlalu kaku</h3>
-                <p>
-                  Beban menumpuk pada segelintir orang, sehingga yang aktif kelelahan dan yang pasif
-                  tidak merasa terikat.
-                </p>
-                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
-              </div>
-              <div class="prob face back" aria-hidden="true">
-                <span class="pk">Pilar 1 · Ing Ngarso Sung Tulodho</span>
-                <p>
-                  Prosedur disederhanakan, tugas dibagi lewat kerja kelompok dengan penanggung jawab
-                  langsung, dan data organisasi disatukan.
-                </p>
-                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
-              </div>
-            </div>
-            <button type="button" class="flip-btn" aria-pressed="false">
-              <span class="sr">Lihat jawaban SEMESTA untuk masalah 1: Tata kelola yang terlalu kaku</span>
-            </button>
-          </article>
-          <article class="flip" style="--c: var(--magenta)">
-            <div class="flip-in">
-              <div class="prob face">
-                <span class="n">2</span>
-                <h3>Kemandirian yang rapuh</h3>
-                <p>
-                  Ketergantungan, baik finansial maupun sikap, membuka celah bagi kepentingan pribadi
-                  atau kelompok.
-                </p>
-                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
-              </div>
-              <div class="prob face back" aria-hidden="true">
-                <span class="pk">Pilar 2 · Ing Madya Mangun Karso</span>
-                <p>
-                  PPI Turki berdiri independen dan nonpartisan, bersikap objektif dan konstruktif lewat
-                  musyawarah mufakat.
-                </p>
-                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
-              </div>
-            </div>
-            <button type="button" class="flip-btn" aria-pressed="false">
-              <span class="sr">Lihat jawaban SEMESTA untuk masalah 2: Kemandirian yang rapuh</span>
-            </button>
-          </article>
-          <article class="flip" style="--c: var(--senja)">
-            <div class="flip-in">
-              <div class="prob face">
-                <span class="n">3</span>
-                <h3>Mentalitas rendah diri</h3>
-                <p>
-                  Banyak pelajar sungkan bergerak di luar lingkaran sesama orang Indonesia, sehingga
-                  peluang kolaborasi internasional terlewat.
-                </p>
-                <span class="flip-hint" aria-hidden="true">Ketuk untuk membalik ↻</span>
-              </div>
-              <div class="prob face back" aria-hidden="true">
-                <span class="pk">Pilar 3 · Tut Wuri Handayani</span>
-                <p>
-                  Komunitas minat dan bakat serta etalase karya pelajar memberi kepercayaan penuh agar
-                  setiap anggota berani bersinar.
-                </p>
-                <span class="flip-hint" aria-hidden="true">↺ Kembali</span>
-              </div>
-            </div>
-            <button type="button" class="flip-btn" aria-pressed="false">
-              <span class="sr">Lihat jawaban SEMESTA untuk masalah 3: Mentalitas rendah diri</span>
-            </button>
-          </article>
-        </div>
-        <p class="closing">
-          Ketiganya saling mengunci, sehingga harus dibenahi bersama lewat <i><b>pembaruan sistem</b></i>
-        </p>
+    </div>
+    <div>
+      <span class="k2">Tentang Azra</span>
+      <h2>Kenali <em>Azra</em></h2>
+      <p style="margin-top:20px">Muhammad Haikal Azra Tsanie adalah mahasiswa tahun ketiga Fakultas Ilahiyat, Ankara University, penerima beasiswa Türkiye Diyanet Vakfı sejak 2022. Ruang geraknya tidak pernah terbatas pada ruang kelas. Ia aktif di berbagai kegiatan pelajar Indonesia dan internasional, karena baginya setiap diaspora mengemban tanggung jawab moral untuk menjadi representasi yang baik bagi negaranya.</p>
+      <div class="facts">
+        <div class="fact"><span>Bahasa</span><b>Indonesia, Melayu, Inggris, Turki, Arab</b></div>
+        <div class="fact"><span>Minat</span><b>Peradaban Islam, politik, kewirausahaan</b></div>
+        <div class="fact"><span>Karya</span><b>Kaligrafi Islam di pameran seni Fakultas Ilahiyat</b></div>
       </div>
-    </section>
-
-    <section class="band" id="visi-misi">
-      <div class="wrap">
-        <span class="k">Visi</span>
-        <p class="visi">
-          PPI Turki sebagai inkubator pelajar Indonesia yang <button type="button" class="vk" data-vk="0" aria-pressed="false" aria-controls="visiArti">relevan</button>,
-          <button type="button" class="vk" data-vk="1" aria-pressed="false" aria-controls="visiArti">egaliter</button>, <button type="button" class="vk" data-vk="2" aria-pressed="false" aria-controls="visiArti">independen</button>, dan
-          <button type="button" class="vk" data-vk="3" aria-pressed="false" aria-controls="visiArti"><em>berdaya guna</em></button>
-        </p>
-        <div class="visi-arti" id="visiArti" aria-live="polite">
-          <p class="visi-hint">Ketuk kata yang bergaris untuk melihat maknanya.</p>
-        </div>
-        <ol class="misi" aria-label="Misi">
-          <li id="misi-1">
-            <b>Budaya yang adil dan aman</b>
-            <p>
-              Membangun budaya organisasi dan sistem yang berkeadilan, kekeluargaan, dan
-              berkesinambungan, dengan lingkungan kerja yang sehat, saling menghargai, dan bebas
-              dari budaya feodal, sebagai ruang aman bagi setiap pelajar untuk menyampaikan gagasan
-              dan kritik.
-            </p>
-          </li>
-          <li id="misi-2">
-            <b>Independen dan berintegritas</b>
-            <p>
-              Memperkuat independensi PPI Turki sebagai organisasi pelajar yang berintegritas,
-              nonpartisan, dan berorientasi pada kepentingan pelajar, dengan bersikap kritis,
-              objektif, dan konstruktif terhadap persoalan sosial, pendidikan, dan kemanusiaan,
-              berlandaskan keterbukaan dan musyawarah mufakat.
-            </p>
-          </li>
-          <li id="misi-3">
-            <b>Memberdayakan dan mempromosikan</b>
-            <p>
-              Memberdayakan individu dan komunitas pelajar melalui program inkubasi untuk pemetaan
-              potensi, pendampingan, pelatihan kepemimpinan, dan promosi karya ke jejaring yang
-              lebih luas, berkolaborasi dengan lembaga atau komunitas pelajar Indonesia dan
-              internasional.
-            </p>
-          </li>
-        </ol>
+      <h3 class="sub-h">Jejak pengabdian</h3>
+      <ul class="tl" id="tl" aria-label="Jejak pengabdian"></ul>
+    <div class="proof">
+      <div>
+        <h3>Jejak di <em>PPI Ankara</em></h3>
+        <span class="pk">Laporan Pertanggungjawaban BPH PPI Ankara 2024–2025</span>
+        <p>Semua kegiatan Kabinet Aksara Kita dalam satu periode kepengurusan di bawah kepemimpinan Azra, beserta kaleidoskop kegiatan hingga laporan tujuh divisinya, tercatat terbuka dalam LPJ ini.</p>
+        <a class="btnp" href="https://semestaturkiye.web.app/dokumen/lpj-bph-ppi-ankara-2024-2025.pdf" target="_blank" rel="noopener">Lihat LPJ lengkap ↗</a>
       </div>
-    </section>
+      <figure>
+        <img src="images/kabinet-aksara-kita.jpg" width="1400" height="875" loading="lazy" decoding="async" alt="Foto bersama sekitar tiga puluh pengurus kabinet Aksara Kita PPI Ankara berpakaian hitam, tersenyum dan membentuk simbol tangan yang sama, dengan logo PPI terpancar di layar belakang.">
+        <figcaption>Kabinet Aksara Kita, pengurus PPI Ankara 2024–2025.</figcaption>
+      </figure>
+    </div>
 
-    <section class="band alt" id="gagasan">
-      <div class="wrap">
-        <div class="hub">
-          <h2 class="hub-k">Ilustrasi hubungan PPI Turki</h2>
-          <button type="button" class="btn btn-g hub-open" aria-expanded="false" aria-controls="hubFig">
-            Lihat hubungan PPI Turki
-          </button>
-          <div class="hub-fig" id="hubFig">
-            <span class="hub-ring" aria-hidden="true"></span>
-            <span class="hub-line" aria-hidden="true"></span>
-            <button
-              type="button"
-              class="hub-n hub-c"
-              aria-expanded="false"
-              aria-controls="pilarList"
-            >
-              PPI Turki
-            </button>
-            <span class="hub-n hub-a">Komunitas</span>
-            <span class="hub-n hub-b">Wilayah</span>
-            <span class="hub-n hub-d">Eksternal</span>
-            <span class="hub-n hub-e">KBRI</span>
-          </div>
-          <p class="hub-tip" id="hubTip">Ketuk PPI Turki untuk melihat tiga pilar gagasan.</p>
-        </div>
-        <div class="pillars" id="pilarList">
-          <article class="pillar" style="--c: var(--nila)">
-            <span class="no">Pilar 1 · di depan memberi teladan</span>
-            <h3>Ing Ngarso Sung Tulodho</h3>
-            <p class="sub">Kelembagaan, kemandirian, dan teladan.</p>
-            <ul>
-              <li>Prosedur organisasi yang lebih sederhana</li>
-              <li>Kerja kelompok dengan penanggung jawab jelas</li>
-              <li>Basis data terpadu antarkepengurusan</li>
-              <li>Alur advokasi pelajar yang terarah</li>
-            </ul>
-          </article>
-          <article class="pillar" style="--c: var(--magenta)">
-            <span class="no">Pilar 2 · di tengah membangun semangat</span>
-            <h3>Ing Madya Mangun Karso</h3>
-            <p class="sub">Menumbuhkan keberanian dan mengembalikan marwah gerakan pelajar.</p>
-            <ul>
-              <li>Independen dan nonpartisan</li>
-              <li>Kritis, objektif, dan konstruktif</li>
-              <li>Ruang aman untuk berani berpendapat</li>
-              <li>Kerja sama dengan lembaga, dernek, dan komunitas internasional</li>
-            </ul>
-          </article>
-          <article class="pillar" style="--c: var(--senja)">
-            <span class="no">Pilar 3 · di belakang memberi dorongan</span>
-            <h3>Tut Wuri Handayani</h3>
-            <p class="sub">Budaya organisasi yang humanis dan promosi potensi pelajar.</p>
-            <ul>
-              <li>Budaya egaliter tanpa feodalisme dan senioritas</li>
-              <li>Komunitas minat dan bakat</li>
-              <li>Etalase karya pelajar Indonesia di Turki</li>
-            </ul>
-          </article>
-        </div>
-        <a
-          class="proof proof-lpj"
-          href="dokumen/lpj-bph-ppi-ankara-2024-2025.pdf"
-          target="_blank"
-          rel="noopener"
-        >
-          <div>
-            <span class="proof-k">Jejak nyata di PPI Ankara</span>
-            <b>Laporan Pertanggungjawaban BPH PPI Ankara 2024–2025</b>
-            <p>
-              Program Kabinet Aksara Kita selama masa kepemimpinan Azra, dari kaleidoskop kegiatan
-              hingga laporan tujuh divisi, tercatat terbuka dalam LPJ ini.
-            </p>
-            <span class="proof-cta">Buka LPJ (PDF, 29 halaman) ↗</span>
-          </div>
-          <figure class="proof-photo">
-            <img
-              src="images/kabinet-aksara-kita.jpg"
-              width="1400"
-              height="875"
-              loading="lazy"
-              decoding="async"
-              alt="Foto bersama sekitar tiga puluh pengurus kabinet Aksara Kita PPI Ankara berpakaian hitam, tersenyum dan membentuk simbol tangan yang sama, dengan logo PPI terpancar di layar belakang."
-            />
-            <figcaption>Kabinet Aksara Kita, pengurus PPI Ankara 2024–2025.</figcaption>
-          </figure>
-        </a>
+      <h3 class="sub-h">Prestasi dan sertifikat</h3>
+      <ul class="pr" id="pr" aria-label="Prestasi dan sertifikat"></ul>
+    </div>
+  </div>
+</section>
 
-        <details id="gagasan-lengkap">
-          <summary>Baca gagasan lengkap</summary>
-          <div class="essay">
-            <p>
-              Bismillahirrahmanirrahim. Perkenalkan, saya Muhammad Haikal Azra Tsanie, mahasiswa
-              tahun ketiga di Fakultas Ilahiyat, Ankara University, yang memulai perjalanan akademik
-              sekaligus pengabdian keorganisasian di Turki sejak tahun 2022. Dalam rentang waktu
-              empat tahun belajar dan berinteraksi langsung di tengah ekosistem pelajar Indonesia
-              maupun internasional di Turki, ruang gerak saya tidak pernah terbatasi pada kegiatan
-              belajar formal di kelas perkuliahan saja. Bagi saya setiap individu diaspora mengemban
-              tanggung jawab moral untuk menjadi representasi yang baik bagi negaranya dan berdaya
-              guna dengan berperan aktif, baik dalam lingkungan sosialnya maupun lingkungan
-              akademiknya.
-            </p>
-            <p>
-              Gagasan dan latar belakang saya untuk maju sebagai calon ketua PPI Turki periode
-              2027–2028 berkaitan dengan keresahan saya tentang isu kepemimpinan dan turunnya minat
-              pelajar Indonesia terhadap organisasi pelajar di berbagai PPI wilayah di Turki. Saya
-              sampai pada kesimpulan bahwa semua ini berkaitan dengan manajemen dan tata kelola
-              organisasi yang dirasa terlalu formal untuk skala organisasi pelajar, serta kurang
-              efektifnya pembagian tugas yang sering merugikan individu tertentu. Ketika beban kerja
-              hanya bertumpu pada segelintir orang, mereka yang aktif lambat laun merasa kelelahan
-              dan tidak dihargai, sementara anggota yang pasif tidak merasakan keterikatan yang
-              cukup untuk berkontribusi. Persoalan ini bukan semata soal individu yang kurang
-              berkomitmen, melainkan soal sistem yang belum mampu mewadahi dinamika dan kebutuhan
-              pelajar itu sendiri.
-            </p>
-            <p>
-              Di sisi lain, muncul tantangan eksternal yang tidak kalah krusial, yaitu persoalan
-              kemandirian organisasi, baik secara finansial maupun secara sikap terhadap isu sosial
-              dan politik, yang sering menjadi celah bagi kepentingan pribadi maupun kelompok
-              tertentu. Kita juga berhadapan dengan mentalitas pelajar yang cenderung rendah diri
-              dan hanya berani bergerak bersama kelompoknya sendiri, padahal kerja sama dengan
-              lembaga formal, dernek, dan komunitas pelajar internasional menuntut keberanian untuk
-              menginisiasi percakapan dan kepercayaan diri untuk menawarkan gagasan.
-            </p>
-            <p>
-              Persoalan-persoalan ini merupakan mata rantai yang saling mengunci, sehingga
-              pembenahannya tidak bisa dilakukan secara terpisah. Karena itu saya menjadikan asas
-              kepemimpinan Ki Hadjar Dewantara, "Ing Ngarso Sung Tulodho, Ing Madya Mangun Karso,
-              Tut Wuri Handayani", sebagai kompas penunjuk arah.
-            </p>
-            <h4>Ing Ngarso Sung Tulodho</h4>
-            <p>
-              Di depan, seorang pemimpin harus mampu hadir sebagai teladan, membuka jalan, dan
-              menunjukkan kemandirian yang mencerminkan karakter organisasinya. Dinamika tantangan
-              pelajar saat ini semakin kompleks, mulai dari minimnya minat pada organisasi,
-              birokrasi keimigrasian, adaptasi akademik, kesejahteraan, hingga perlindungan hak
-              pelajar. Kita membutuhkan prosedur yang disederhanakan, pembagian tugas berbasis kerja
-              kelompok dengan penanggung jawab langsung dan evaluasi kontribusi terbuka, tata kelola
-              yang efisien dengan basis data terpadu, hingga alur advokasi yang terarah.
-            </p>
-            <h4>Ing Madya Mangun Karso</h4>
-            <p>
-              Prinsip kedua berangkat dari semangat untuk terus membersamai, membangkitkan
-              kesadaran, dan memantik keberanian kolektif. Kita perlu menengok akar sejarah PPI yang
-              didirikan kaum intelektual Indonesia di Belanda pada awal abad ke-20 sebagai
-              Perhimpunan Indonesia, yang menjadikan organisasi pelajar kawah candradimuka
-              perjuangan kemerdekaan. Menjadi kritis bukanlah sikap yang jahat atau destruktif,
-              melainkan wujud tanggung jawab intelektual. PPI Turki harus memiliki sikap yang
-              objektif dan konstruktif berbasis musyawarah mufakat, sekaligus menjadi ruang aman
-              bagi setiap pelajar untuk melatih keberanian intelektualnya.
-            </p>
-            <h4>Tut Wuri Handayani</h4>
-            <p>
-              Prinsip ketiga berpijak pada filosofi memberikan dorongan moral dari belakang,
-              menciptakan ruang aman untuk bertumbuh, dan memberi kepercayaan penuh agar setiap
-              anggota mampu bersinar. Kita perlu membangun budaya organisasi yang berorientasi pada
-              manusia, sebuah lingkungan kerja yang sehat, egaliter, empatik, dan bebas dari budaya
-              feodal maupun senioritas yang mengekang. PPI Turki juga akan menjadi etalase sekaligus
-              promotor potensi terbaik pelajar Indonesia di Turki melalui komunitas minat dan bakat.
-            </p>
-            <p>
-              Pencalonan ini adalah bentuk ikhtiar saya untuk mengaktualisasikan nilai-nilai
-              keagamaan dan mengoptimalkan peran pelajar sebagai penggerak perubahan. Berbekal doa,
-              dukungan, dan pengalaman berproses di Ankara secara khusus dan Turki secara umum,
-              insyaallah saya siap mewakafkan waktu, tenaga, dan pikiran saya demi kemaslahatan
-              bersama.
-            </p>
-          </div>
-        </details>
+<style>
+.join{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0;background:var(--bg2)}
+.join .beams{position:absolute;inset:0;opacity:.55;pointer-events:none;background:linear-gradient(168deg,transparent 20%,rgba(58,59,214,.7) 20%,rgba(58,59,214,.7) 30%,transparent 30%),linear-gradient(-10deg,transparent 52%,rgba(244,168,26,.6) 52%,rgba(244,168,26,.6) 61%,transparent 61%),linear-gradient(7deg,transparent 72%,rgba(196,42,120,.6) 72%,rgba(196,42,120,.6) 80%,transparent 80%)}
+.join::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 30% 50%,rgba(18,10,16,.95),rgba(18,10,16,.55));pointer-events:none}
+.join .wrap{position:relative;z-index:2}
+.join h2{font-size:clamp(36px,5vw,52px)}
+.join .lead2{font-size:18px;color:var(--mute);max-width:56ch;margin-top:20px}
+.act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.act-card{background:rgba(18,10,16,.6);border:1px solid rgba(244,168,26,.35);border-radius:18px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.act-card>b{font-size:19px}
+.act-card>p{font-size:15px;color:var(--mute);flex:1}
+.act-card>p b{color:var(--ink)}
+.share{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 24px;min-height:44px;font:600 15px var(--sans);border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-p{background:var(--senja);color:#120A10}
+.btn-p:hover{background:#ffbf45}
+.btn-g{border-color:rgba(247,243,236,.4);color:var(--ink);background:transparent}
+.btn-g:hover{background:rgba(247,243,236,.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.apps[hidden]{display:none}
+.apps a,.apps button{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--garis);background:rgba(247,243,236,.06);color:var(--ink);font:500 14px var(--sans);text-decoration:none;cursor:pointer}
+.apps a:hover,.apps button:hover{border-color:rgba(244,168,26,.6)}
+.apps a:focus-visible,.apps button:focus-visible{outline:2px solid var(--senja);outline-offset:2px}
+@media(max-width:820px){.act{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="join" id="dukung">
+  <div class="beams" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="k2">Ikut bergerak</span>
+    <h2>Semesta <em>dibangun bersama</em></h2>
+    <p class="lead2">Tidak ada cahaya yang bersinar sendirian. Jika gagasan ini mewakili keresahan dan harapanmu, mari ikut bergerak</p>
+    <div class="act">
+      <div class="act-card">
+        <b>Punya pertanyaan atau saran?</b>
+        <p>Kirim pertanyaan, kritik, atau saranmu lewat DM Instagram dan pertanyaan yang sering muncul akan kami jawab</p>
+        <a class="btn btn-p" href="https://www.instagram.com/01.semestaturkiye" target="_blank" rel="noopener">Tanya lewat Instagram</a>
       </div>
-    </section>
-
-    <section class="band" id="azra">
-      <div class="wrap two">
-        <div>
-          <figure class="portrait">
-            <img
-              src="images/azra-potret-ankara.jpg"
-              width="960"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt="Azra berdiri tersenyum tipis di sebuah teras di Ankara pada sore hari, mengenakan jaket hijau zaitun, dengan Benteng Ankara dan atap-atap merah kota tua di latar belakang."
-            />
-            <figcaption>Ankara, kota tempat Azra belajar dan berproses sejak 2022.</figcaption>
-          </figure>
-          <div class="momen">
-            <h3 class="sub-h">Momen dalam perjalanan</h3>
-            <div class="momen-grid">
-              <figure>
-                <img
-                  src="images/jejak/ebru-pertama.jpg"
-                  width="828"
-                  height="1195"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Azra mengangkat lembaran kertas ebru bermotif bunga tulip bersama seorang pengajar perempuan di meja kerja seni marmer."
-                />
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/arab-ummul-qura-bersama.jpg"
-                  width="1600"
-                  height="731"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Sekelompok pelajar berfoto bersama di lobi sebuah gedung kampus."
-                />
-                <figcaption>Bersama pelajar penerima beasiswa pelatihan intensif bahasa Arab, kerja sama Universitas Ankara dan Universitas Umm al-Qura, Makkah.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/arab-ummul-qura-sertifikat.jpg"
-                  width="1600"
-                  height="1067"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Azra menerima sertifikat dari para pengajar berjubah putih di sebuah ruang pertemuan."
-                />
-                <figcaption>Penyerahan sertifikat kelulusan pelatihan intensif bahasa Arab oleh dewan pengajar Universitas Umm al-Qura.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/kembali-pulang-hanan-attaki.jpg"
-                  width="1200"
-                  height="1600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Rombongan pelajar Indonesia berfoto di pelataran sebuah masjid besar berkubah di Ankara."
-                />
-                <figcaption>Bersama Ustadz Hanan Attaki dalam program “Kembali Pulang” PPI Ankara, disponsori oleh Koali.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/dialog-peradaban-wahdah-islamiyah.jpg"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Empat pria berfoto di depan layar bertuliskan Dialog Peradaban Islam Kontemporer, dengan lambang Garuda di dinding."
-                />
-                <figcaption>Kolaborasi PPI Ankara bersama Wahdah Islamiyah dalam diskusi peradaban Islam di Istanbul.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/pameran-budaya-ppi-ankara-kbri.jpg"
-                  width="960"
-                  height="1280"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Enam pelajar berbatik berdiri di depan stan kain tradisional Indonesia."
-                />
-                <figcaption>Pameran kebudayaan PPI Ankara x KBRI dalam acara yang diselenggarakan Yeni Bir Dünya Vakfı.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/pameran-ilahiyat-ankara.jpg"
-                  width="1600"
-                  height="1067"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Rombongan mahasiswa dan dosen berfoto di galeri pameran dengan karya kaligrafi di dinding."
-                />
-                <figcaption>Bersama guru edebiyat dan kajian Islam dalam pameran karya tradisi Turki-Islam di Fakultas Ilahiyat, Universitas Ankara.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/pameran-seni-turki-islam.jpg"
-                  width="828"
-                  height="1220"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Azra berbatik berdiri bersama seorang pengajar perempuan yang memegang buket bunga, di depan karya kaligrafi yang dipamerkan."
-                />
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/koresponden-metro-tv.jpg"
-                  width="828"
-                  height="1472"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tangkapan layar siaran Metro TV berjudul Külliye’de Ramazan dengan nama Muhammad Haikal Azra Tsanie sebagai koresponden Turki."
-                />
-                <figcaption>Menjadi koresponden Metro TV untuk siaran “Külliye’de Ramazan” di Ankara.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/ramadan-ppi-ankara-2026.jpg"
-                  width="1600"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Puluhan pelajar Indonesia duduk berkumpul di sebuah aula berpilar kayu."
-                />
-                <figcaption>Bersama PPI Ankara menyambut bulan Ramadan 2026, Ankara.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/jejak/kenang-kenangan-mavi-kubbe.jpg"
-                  width="1126"
-                  height="1554"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Azra menyerahkan sebuah lukisan kaligrafi berwarna biru kepada seorang pria di dalam ruangan berpanel kayu."
-                />
-                <figcaption>Penyerahan kenang-kenangan karya kepada presiden Uluslararası Mavi Kubbe Derneği.</figcaption>
-              </figure>
-            <figure>
-              <img
-                src="images/azra-bersama-pelajar-internasional.jpg"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                alt="Beberapa pelajar Indonesia duduk berdampingan dengan seorang tokoh Turki yang tersenyum dan pelajar internasional lain dalam sebuah pertemuan di ruangan berlangit-langit kayu."
-              />
-              <figcaption>Bersama pelajar internasional dan tokoh setempat di Turki.</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="images/azra-berbicara-ppi-ankara.jpg"
-                width="1200"
-                height="750"
-                loading="lazy"
-                decoding="async"
-                alt="Seorang pembicara di podium dalam forum PPI Ankara, dengan layar presentasi Divisi Akademik dan Kajian Strategis di belakangnya dan para pelajar menyimak di barisan depan."
-              />
-              <figcaption>Presentasi Rapat Election & Congress 2025</figcaption>
-            </figure>
-            </div>
-            <p class="momen-hint">Ketuk foto untuk membaca keterangannya.</p>
-          </div>
+      <div class="act-card">
+        <b>Bagikan ke teman dan grup</b>
+        <p>Bantu gagasan ini sampai ke lebih banyak pelajar Indonesia di Turki. Bagikan poster dan tautannya ke teman, grup angkatan, atau grup PPI wilayahmu</p>
+        <div class="share">
+          <a class="btn btn-p" id="waBtn" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+          <button class="btn btn-g" id="shareBtn" type="button">Bagikan lainnya</button>
         </div>
-        <div>
-          <span class="k">Tentang Azra</span>
-          <h2>Kenali <em>Azra</em></h2>
-          <p style="margin-top: 20px">
-            Muhammad Haikal Azra Tsanie adalah mahasiswa tahun ketiga Fakultas Ilahiyat, Ankara
-            University, penerima beasiswa Türkiye Diyanet Vakfı sejak 2022. Ruang geraknya tidak
-            pernah terbatas pada ruang kelas. Ia aktif di berbagai kegiatan pelajar Indonesia dan
-            internasional, karena baginya setiap diaspora mengemban tanggung jawab moral untuk
-            menjadi representasi yang baik bagi negaranya.
-          </p>
-          <div class="facts">
-            <div class="fact">
-              <span>Bahasa</span><b>Indonesia, Melayu, Inggris, Turki, Arab</b>
-            </div>
-            <div class="fact"><span>Minat</span><b>Peradaban Islam, politik, kewirausahaan</b></div>
-            <div class="fact">
-              <span>Karya</span><b>Kaligrafi Islam di pameran seni Fakultas Ilahiyat</b>
-            </div>
-          </div>
-          <h3 class="sub-h">Jejak pengabdian</h3>
-          <ul class="tl" aria-label="Jejak pengabdian"></ul>
-          <h3 class="sub-h">Prestasi dan sertifikat</h3>
-          <ul class="pr" aria-label="Prestasi dan sertifikat"></ul>
-        </div>
+        <div class="apps" id="apps" hidden role="group" aria-label="Bagikan ke aplikasi lain"></div>
       </div>
-    </section>
-
-    <section class="band join" id="dukung">
-      <div class="fig" id="joinFig"></div>
-      <div class="wrap">
-        <span class="k">Ikut bergerak</span>
-        <h2>Semesta <em>dibangun bersama</em></h2>
-        <p class="lead" style="margin-top: 20px">
-          Tidak ada cahaya yang bersinar sendirian. Jika gagasan ini mewakili keresahan dan
-          harapanmu, mari ikut bergerak
-        </p>
-        <div class="act">
-          <div class="act-card">
-            <b>Punya pertanyaan atau saran?</b>
-            <p>
-              Kirim pertanyaan, kritik, atau saranmu lewat DM Instagram dan pertanyaan
-              yang sering muncul akan kami jawab
-            </p>
-            <a class="btn btn-p" href="https://www.instagram.com/01.semestaturkiye" target="_blank" rel="noopener"
-              >Tanya lewat Instagram</a
-            >
-          </div>
-          <div class="act-card">
-            <b>Bagikan ke teman dan grup</b>
-            <p>
-              Satu pesan di grup angkatan atau grup PPI wilayah bisa menjangkau puluhan pelajar
-              sekaligus
-            </p>
-            <div class="share">
-              <a class="btn btn-p" id="waBtn" href="#" target="_blank" rel="noopener"
-                >Bagikan ke WhatsApp</a
-              >
-              <button class="btn btn-g" id="shareBtn" type="button">Bagikan lainnya</button>
-            </div>
-            <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
-          </div>
-          <div class="act-card">
-            <b>Gunakan hak pilihmu</b>
-            <p>
-              Pemungutan suara akan berlangsung pada <b>1–2 Januari 2027</b>. Pastikan namamu terdaftar
-              sebagai pemilih dan gunakan hak suaramu!
-            </p>
-          </div>
-        </div>
+      <div class="act-card">
+        <b>Gunakan hak pilihmu</b>
+        <p>Pemungutan suara akan berlangsung pada <b>1–2 Januari 2027</b>. Pastikan namamu terdaftar sebagai pemilih dan gunakan hak suaramu!</p>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <footer class="band" style="padding-block: 40px">
-      <div class="wrap">
-        <div>
-          <a class="logo" href="#beranda">sem<em>esta</em></a>
-          <p style="margin-top: 8px">Setara bergerak, bersama berdampak</p>
-        </div>
-        <div>
-          <p>With love, Tothemoon Team 2026 | Madebybanana </p>
-          <p>@01.semestaturkiye</p>
-        </div>
-      </div>
-    </footer>
+<style>
+footer{border-top:1px solid var(--garis);font-size:15px;color:var(--mute);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end}
+footer .logo{font-size:40px;color:var(--ink);letter-spacing:-.04em;text-decoration:none;line-height:1}
+footer .logo em{font-family:var(--serif);font-style:italic;font-weight:400}
+footer p{margin:0}
+footer .rt{text-align:right}
+@media(max-width:600px){footer .rt{text-align:left}}
+</style>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">sem<em>esta</em></a>
+      <p style="margin-top:8px">Setara bergerak, bersama berdampak</p>
+    </div>
+    <div class="rt">
+      <p>With love, Tothemoon Team 2026 | Madebybanana</p>
+      <p><a href="https://www.instagram.com/01.semestaturkiye" target="_blank" rel="noopener" style="text-decoration:none">@01.semestaturkiye</a></p>
+    </div>
+  </div>
+</footer>
+</main>
 
-    <script src="js/main.js"></script>
-  </body>
+<script>
+{
+document.documentElement.classList.add('js');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const TL=[
+["2022","Mulai kuliah di Fakultas Ilahiyat, Ankara University, sebagai penerima beasiswa Türkiye Diyanet Vakfı"],
+["2023","Ketua Panitia Penyambutan Mahasiswa Baru PPI Ankara"],
+["2023–2024","Anggota Tim Pers PPI Turki"],
+["2023–2024","Departemen Sosial dan Pengabdian Masyarakat PPI Ankara"],
+["2024",'Ketua Pelaksana dan Koordinator "Kajian Inspiratif" bersama Ustadz Hanan Attaki, Ankara'],
+["Jul–Agu 2024","Pertukaran pelajar Teologi, Ummul Qura University, Makkah"],
+["2024–2025","Wakil Direktur PPI Radio Türkiye"],
+["2024–2025","Ketua PPI Ankara",1],
+["2025–2026","Anggota Divisi Hubungan Luar Negeri MUSDAV GENÇ (Uluslararası Müslüman Topluluklarla Dayanışma Vakfı)"],
+["2026–kini","Anggota Dewan Pengurus Mavi Kubbe Uluslararası Öğrenciler Derneği"]];
+const PR=[
+["2018","Juara 1 lomba kuis tingkat nasional, perkemahan pramuka di Pondok Modern Darussalam Gontor"],
+["2019","Juara 1 lomba desain logo se-Jawa dan Bali, perkemahan pramuka di Pondok Pesantren Darul Muttaqin"],
+["2024","Sertifikat kursus bahasa Arab, Ummul Qura University"]];
+const MOMEN=[
+["jejak/ebru-pertama.jpg","Azra mengangkat lembaran kertas ebru bermotif bunga tulip bersama seorang pengajar perempuan di meja kerja seni marmer.",""],
+["jejak/arab-ummul-qura-bersama.jpg","Sekelompok pelajar berfoto bersama di lobi sebuah gedung kampus.","Bersama pelajar penerima beasiswa pelatihan intensif bahasa Arab, kerja sama Universitas Ankara dan Universitas Umm al-Qura, Makkah."],
+["jejak/arab-ummul-qura-sertifikat.jpg","Azra menerima sertifikat dari para pengajar berjubah putih di sebuah ruang pertemuan.","Penyerahan sertifikat kelulusan pelatihan intensif bahasa Arab oleh dewan pengajar Universitas Umm al-Qura."],
+["jejak/kembali-pulang-hanan-attaki.jpg","Rombongan pelajar Indonesia berfoto di pelataran sebuah masjid besar berkubah di Ankara.",'Bersama Ustadz Hanan Attaki dalam program "Kembali Pulang" PPI Ankara, disponsori oleh Koali.'],
+["jejak/dialog-peradaban-wahdah-islamiyah.jpg","Empat pria berfoto di depan layar bertuliskan Dialog Peradaban Islam Kontemporer, dengan lambang Garuda di dinding.","Kolaborasi PPI Ankara bersama Wahdah Islamiyah dalam diskusi peradaban Islam di Istanbul."],
+["jejak/pameran-budaya-ppi-ankara-kbri.jpg","Enam pelajar berbatik berdiri di depan stan kain tradisional Indonesia.","Pameran kebudayaan PPI Ankara x KBRI dalam acara yang diselenggarakan Yeni Bir Dunia Vakfı."],
+["jejak/pameran-ilahiyat-ankara.jpg","Rombongan mahasiswa dan dosen berfoto di galeri pameran dengan karya kaligrafi di dinding.","Bersama guru edebiyat dan kajian Islam di Fakultas Ilahiyat, Universitas Ankara."],
+["jejak/pameran-seni-turki-islam.jpg","Azra berbatik berdiri bersama seorang pengajar perempuan yang memegang buket bunga, di depan karya kaligrafi yang dipamerkan.",""],
+["jejak/koresponden-metro-tv.jpg","Tangkapan layar siaran Metro TV berjudul Külliye'de Ramazan dengan nama Muhammad Haikal Azra Tsanie sebagai koresponden Turki.",'Menjadi koresponden Metro TV untuk siaran "Külliye\'de Ramazan" di Ankara.'],
+["jejak/ramadan-ppi-ankara-2026.jpg","Puluhan pelajar Indonesia duduk berkumpul di sebuah aula berpilar kayu.","Bersama PPI Ankara menyambut bulan Ramadan 2026, Ankara."],
+["jejak/kenang-kenangan-mavi-kubbe.jpg","Azra menyerahkan sebuah lukisan kaligrafi berwarna biru kepada seorang pria di dalam ruangan berpanel kayu.","Penyerahan kenang-kenangan karya kepada presiden Uluslararası Mavi Kubbe Derneği."],
+["azra-bersama-pelajar-internasional.jpg","Beberapa pelajar Indonesia duduk berdampingan dengan seorang tokoh Turki yang tersenyum dan pelajar internasional lain dalam sebuah pertemuan di ruangan berlangit-langit kayu.","Bersama pelajar internasional dan tokoh setempat di Turki."],
+["azra-berbicara-ppi-ankara.jpg","Seorang pembicara di podium dalam forum PPI Ankara, dengan layar presentasi Divisi Akademik dan Kajian Strategis di belakangnya dan para pelajar menyimak di barisan depan.","Presentasi Rapat Election & Congress 2025"]];
+const tl=document.getElementById('tl');
+tl.innerHTML=TL.map(([y,r,h],i)=>`<li class="${h?'hi':''}" style="--i:${i}"><div class="row"><span class="y">${esc(y)}</span><span class="r">${esc(r)}</span></div></li>`).join('');
+const pf=document.querySelector('.proof'),hi=tl.querySelector('li.hi');if(pf&&hi)hi.append(pf);
+document.getElementById('pr').innerHTML=PR.map(([y,r])=>`<li><span class="y">${esc(y)}</span><span class="r">${esc(r)}</span></li>`).join('');
+const fit=()=>{const r=tl.getBoundingClientRect(),a=tl.firstElementChild.getBoundingClientRect(),b=tl.lastElementChild.getBoundingClientRect();tl.style.setProperty('--a',(a.top+16-r.top)+'px');tl.style.setProperty('--b',(r.bottom-b.top-16)+'px')};
+new ResizeObserver(fit).observe(tl);fit();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tl.classList.add('in');io.disconnect()}}),{threshold:.15});io.observe(tl)}else tl.classList.add('in');
+const sl=document.getElementById('slides'),dots=document.getElementById('dots'),hit=document.getElementById('hit'),prev=document.getElementById('prev'),next=document.getElementById('next');
+sl.innerHTML=MOMEN.map(([f,alt,cap],i)=>`<figure aria-label="${i+1} dari ${MOMEN.length}">${cap?`<button class="tap" type="button" aria-expanded="false" aria-controls="mc${i}" aria-label="Tampilkan keterangan foto"></button>`:''}<img src="images/${f}" loading="lazy" decoding="async" alt="${esc(alt)}">${cap?`<figcaption id="mc${i}">${esc(cap)}</figcaption>`:''}</figure>`).join('');
+dots.innerHTML=MOMEN.map((_,i)=>`<button type="button" aria-label="Foto ${i+1}"></button>`).join('');
+const figs=[...sl.children],db=[...dots.children],smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+let cur=0;
+const mark=()=>{hit.textContent=`${cur+1} / ${figs.length}`;db.forEach((d,i)=>d.setAttribute('aria-current',i===cur));prev.disabled=cur===0;next.disabled=cur===figs.length-1};
+const go=i=>{i=Math.max(0,Math.min(figs.length-1,i));sl.scrollTo({left:i*sl.clientWidth,behavior:smooth})};
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+db.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;figs.forEach(f=>{f.classList.remove('buka');const t=f.querySelector('.tap');if(t)t.setAttribute('aria-expanded','false')});mark()}},{passive:true});
+sl.addEventListener('click',e=>{const t=e.target.closest('.tap');if(!t)return;const f=t.parentElement,v=!f.classList.contains('buka');f.classList.toggle('buka',v);t.setAttribute('aria-expanded',v)});
+mark();
+const pgs=document.getElementById('progs');
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pgs.classList.add('in');io2.disconnect()}}),{threshold:.1});io2.observe(pgs)}else pgs.classList.add('in');
+}
+</script>
+<script>
+{
+const nav=document.querySelector('nav'),line=document.getElementById('navLine'),links=[...nav.querySelectorAll('a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let cur=-2;
+const place=()=>{if(cur<0){line.style.opacity=0;return}const a=links[cur],r=document.createRange();r.selectNodeContents(a);const w=r.getBoundingClientRect().width;line.style.opacity=1;line.style.width=w+'px';line.style.transform=`translateX(${a.offsetLeft+(a.offsetWidth-w)/2}px)`};
+const pick=()=>{const y=innerHeight*.35;let i=-1;secs.forEach((el,k)=>{if(el&&el.getBoundingClientRect().top<=y)i=(i<0||el.getBoundingClientRect().top>secs[i].getBoundingClientRect().top)?k:i});
+ if(i!==cur){cur=i;links.forEach((a,k)=>a.setAttribute('aria-current',k===cur));place();
+  if(cur>=0&&nav.scrollWidth>nav.clientWidth){const a=links[cur];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}}};
+let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;pick()})},{passive:true});
+addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);
+pick();
+}
+</script>
+<script>
+{
+const SITE='https://semestaturkiye.web.app/';
+const pesan='SEMESTA, gagasan Azra untuk PPI Turki 2027–2028: setara bergerak, bersama berdampak. Baca selengkapnya: '+SITE;
+const wa=document.getElementById('waBtn'),sb=document.getElementById('shareBtn'),apps=document.getElementById('apps');
+const waText='https://wa.me/?text='+encodeURIComponent(pesan);
+wa.href=waText;
+let poster=null;
+fetch('images/poster-semesta.jpg').then(r=>r.blob()).then(b=>{poster=new File([b],'poster-semesta.jpg',{type:'image/jpeg'})}).catch(()=>{});
+const canFile=()=>poster&&navigator.canShare&&navigator.canShare({files:[poster]});
+wa.addEventListener('click',async e=>{
+  if(!canFile())return;
+  e.preventDefault();
+  try{await navigator.share({files:[poster],text:pesan})}
+  catch(err){if(err&&err.name==='AbortError')return;location.href=waText}
+});
+const t=encodeURIComponent(pesan),u=encodeURIComponent(SITE);
+const LIST=[['Telegram','https://t.me/share/url?url='+u+'&text='+encodeURIComponent('SEMESTA, gagasan Azra untuk PPI Turki 2027–2028: setara bergerak, bersama berdampak.')],['X','https://twitter.com/intent/tweet?text='+t],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u],['LINE','https://social-plugins.line.me/lineit/share?url='+u],['Email','mailto:?subject='+encodeURIComponent('Semesta')+'&body='+t]];
+apps.innerHTML=LIST.map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')+'<button type="button" id="copyLink">Salin tautan</button>';
+document.getElementById('copyLink').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(pesan);e.target.textContent='Tersalin'}catch(x){e.target.textContent=SITE}setTimeout(()=>e.target.textContent='Salin tautan',2000)});
+sb.setAttribute('aria-expanded','false');sb.setAttribute('aria-controls','apps');
+sb.addEventListener('click',async()=>{
+  try{
+    if(canFile()){await navigator.share({files:[poster],text:pesan});return}
+    if(navigator.share){await navigator.share({title:'semesta',text:pesan,url:SITE});return}
+  }catch(err){if(err&&err.name==='AbortError')return}
+  const v=apps.hidden;apps.hidden=!v;sb.setAttribute('aria-expanded',String(v));
+});
+}
+</script>
+<script>
+{
+const cd=document.getElementById('countdown');
+const MULAI=new Date('2027-01-01T00:00:00+03:00').getTime(),SELESAI=new Date('2027-01-03T00:00:00+03:00').getTime();
+const msg=cd.querySelector('.cd-msg'),isi=(u,v)=>cd.querySelector(`[data-u="${u}"]`).textContent=String(v).padStart(2,'0');
+const tik=()=>{const now=Date.now();
+ if(now>=MULAI){cd.classList.add('selesai');msg.hidden=false;msg.textContent=now<SELESAI?'Pemungutan suara sedang berlangsung. Gunakan hak pilihmu!':'Pemungutan suara telah selesai. Terima kasih sudah ikut bergerak.';return false}
+ const t=Math.floor((MULAI-now)/1000);isi('d',Math.floor(t/86400));isi('h',Math.floor(t%86400/3600));isi('m',Math.floor(t%3600/60));isi('s',t%60);return true};
+if(tik()){const id=setInterval(()=>{if(!tik())clearInterval(id)},1000)}
+}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---- Meshy hook: put .glb paths here (published next to this page) to replace the code-drawn spheres ---- */
+const MESHY_MODELS = { 'PPI Turki': null, 'Komunitas': null, 'Wilayah': null, 'KBRI': null, 'Eksternal': null };
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- pillars (built first so they work even if WebGL fails) ---------- */
+{
+  const P = [
+    ['Menaungi', 'Menjadi rumah bagi setiap pelajar Indonesia di Turki, apa pun daerah, jurusan, dan kotanya.'],
+    ['Memberdayakan', 'Membagi peran secara adil dan membuka jalan bagi potensi serta kolaborasi pelajar.'],
+    ['Merawat', 'Menjaga kemandirian dan rasa saling memiliki agar setiap keunikan tetap tumbuh.']
+  ];
+  const box = document.getElementById('pillars');
+  box.innerHTML = P.map(([t, d], i) => `<div class="pill">
+    <button class="tri" aria-expanded="false" aria-controls="pn${i}" id="tr${i}"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buka ${t}</span></button>
+    <div class="panel" id="pn${i}" role="region" aria-labelledby="tr${i}"><p>${d}</p><b>${t}</b></div></div>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.tri'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
+    clearTimeout(box._t);
+    if (open) box._t = setTimeout(() => document.getElementById('hubungan').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }), reduced ? 300 : 1300);
+  });
+}
+
+/* ---------- procedural planet textures ---------- */
+function hash(x, y, z) {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+function noise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+  const l = (a, b, t) => a + (b - a) * t;
+  return l(
+    l(l(hash(xi, yi, zi), hash(xi + 1, yi, zi), u), l(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u), v),
+    l(l(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), u), l(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), u), v), w);
+}
+function fbm(x, y, z, o) { let s = 0, a = .5, f = 1, n = 0; for (let i = 0; i < o; i++) { s += a * noise3(x * f, y * f, z * f); n += a; a *= .5; f *= 2.03; } return s / n; }
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+function paint(w, h, fn) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+  for (let j = 0; j < h; j++) {
+    const lat = (.5 - (j + .5) / h) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+    for (let i = 0; i < w; i++) {
+      const lon = (i + .5) / w * Math.PI * 2, col = fn(cl * Math.cos(lon), sl, cl * Math.sin(lon), lat), k = (j * w + i) * 4;
+      d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = col[3] ?? 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const banded = (c1, c2, f, warp, seed) => (x, y, z) => mix(c1, c2, .5 + .5 * Math.sin((y * f + (fbm(x * 2 + seed, y * 5, z * 2, 4) - .5) * warp) * 2.3));
+const rocky = (c1, c2, c3, seed) => (x, y, z) => {
+  const n = fbm(x * 2.6 + seed, y * 2.6, z * 2.6, 5), cr = ss(.6, .67, fbm(x * 10 + seed, y * 10, z * 10, 2));
+  return mix(mix(c1, c2, n), c3, cr * .6);
+};
+const TEX = {
+  earth: () => paint(1536, 768, (x, y, z, lat) => {
+    const n = fbm(x * 1.6 + 5, y * 1.6, z * 1.6, 5), ice = ss(1.12, 1.25, Math.abs(lat) + n * .4);
+    let c;
+    if (n < .5) c = mix([12, 44, 104], [36, 104, 168], ss(.36, .5, n));
+    else {
+      const m = fbm(x * 4, y * 4 + 9, z * 4, 4);
+      c = mix([54, 116, 60], [162, 140, 88], ss(.45, .62, m));
+      c = mix(c, [104, 92, 76], ss(.62, .72, n));
+      c = mix([206, 192, 142], c, ss(.5, .515, n));
+    }
+    return mix(c, [236, 242, 248], ice);
+  }),
+  clouds: () => paint(1024, 512, (x, y, z) => [255, 255, 255, Math.round(230 * ss(.52, .72, fbm(x * 3 + 20, y * 3.6, z * 3, 5)))]),
+  moon: () => paint(512, 256, rocky([120, 120, 128], [210, 210, 214], [80, 80, 86], 7)),
+  mars: () => paint(512, 256, rocky([140, 62, 40], [216, 130, 86], [110, 50, 32], 3)),
+  nep: () => paint(512, 256, banded([70, 130, 200], [170, 220, 240], 5, 1.5, 4)),
+  sat: () => paint(512, 256, banded([206, 176, 130], [246, 226, 190], 7, 2.2, 1)),
+  venus: () => paint(512, 256, banded([214, 168, 110], [250, 226, 180], 3, 3.5, 9)),
+  ppi: () => paint(512, 256, (x, y, z) => { const n = fbm(x * 2.2 + 30, y * 2.2, z * 2.2, 5), sw = .5 + .5 * Math.sin((y * 3 + n * 4) * 2.4); return mix(mix([92, 40, 120], [214, 96, 150], sw), [250, 196, 90], ss(.62, .78, n)); }),
+  kom: () => paint(256, 128, rocky([40, 120, 110], [130, 220, 190], [20, 80, 76], 11)),
+  wil: () => paint(256, 128, rocky([150, 120, 70], [236, 204, 140], [110, 86, 50], 13)),
+  kbri: () => paint(256, 128, banded([190, 40, 50], [250, 240, 236], 4, 1.2, 5)),
+  eks: () => paint(256, 128, banded([90, 110, 210], [200, 214, 255], 6, 2, 8))
+};
+
+function atmo(color, s = .75, p = 2.6) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+    uniforms: { c: { value: new THREE.Color(color) }, s: { value: s }, p: { value: p } },
+    vertexShader: 'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform vec3 c;uniform float s,p;varying vec3 n;void main(){float f=pow(1.-abs(n.z),p)*s;gl_FragColor=vec4(c*f,f);}'
+  });
+}
+function ringMesh(rgb) {
+  const rc = document.createElement('canvas'); rc.width = 256; rc.height = 1; const g = rc.getContext('2d');
+  for (let i = 0; i < 256; i++) { g.fillStyle = `rgba(${rgb},${(.2 + .65 * noise3(i * .15, 1, 2) * Math.sin(Math.PI * i / 256)).toFixed(3)})`; g.fillRect(i, 0, 1, 1); }
+  const t = new THREE.CanvasTexture(rc); t.colorSpace = THREE.SRGBColorSpace;
+  const geo = new THREE.RingGeometry(1.35, 2.2, 128, 1), uv = geo.attributes.uv, pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (Math.hypot(pos.getX(i), pos.getY(i)) - 1.35) / .85, .5);
+  return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+}
+function planet({ tex, clouds, glow, ring, ringS = 1, tilt = .3, seg = 64 }) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1, seg, seg / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: .85, metalness: 0 }));
+  body.rotation.z = tilt; g.add(body); g.userData.body = body;
+  if (clouds) { const c = new THREE.Mesh(new THREE.SphereGeometry(1.012, seg, seg / 2), new THREE.MeshStandardMaterial({ map: clouds, transparent: true, depthWrite: false })); c.rotation.z = tilt; g.add(c); g.userData.clouds = c; }
+  if (glow) g.add(new THREE.Mesh(new THREE.SphereGeometry(1.035, 48, 24), atmo(glow)));
+  if (ring) { const r = ringMesh(ring); r.rotation.set(-1.15, .35, 0); r.scale.setScalar(ringS); g.add(r); }
+  return g;
+}
+
+/* ---------- background scene: stars, hero planets, travelling Earth ---------- */
+const canvas = document.getElementById('space');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000);
+  scene.add(new THREE.AmbientLight(0x8890c0, .35));
+  const sun = new THREE.DirectionalLight(0xfff1e0, 2.6); sun.position.set(-.8, .6, .9); scene.add(sun);
+
+  // stars: wrap vertically with parallax on scroll
+  const N = 1400, sp = new Float32Array(N * 3), sz = new Float32Array(N);
+  for (let i = 0; i < N; i++) { sp[i * 3] = Math.random(); sp[i * 3 + 1] = Math.random(); sp[i * 3 + 2] = .05 + Math.random() * .35; sz[i] = .6 + Math.random() ** 3 * 2.6; }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('size', new THREE.BufferAttribute(sz, 1));
+  const starU = { W: { value: 1 }, H: { value: 1 }, sc: { value: 0 }, t: { value: 0 }, pr: { value: renderer.getPixelRatio() } };
+  const stars = new THREE.Points(sg, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: starU,
+    vertexShader: `uniform float W,H,sc,t,pr;attribute float size;varying float a;
+      void main(){float y=mod(position.y*H-sc*position.z,H);vec3 p=vec3(position.x*W,-y,-1500.);
+      a=.55+.45*sin(t*1.7+position.x*90.+position.y*53.);gl_PointSize=size*pr*(1.+position.z);
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: 'varying float a;void main(){float d=length(gl_PointCoord-.5);float f=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(1.,.95,.88)*f*a,f*a);}'
+  }));
+  scene.add(stars);
+
+  const earth = planet({ tex: TEX.earth(), clouds: TEX.clouds(), glow: 0x6fa8ff, tilt: .41, seg: 96 });
+  scene.add(earth);
+  const heroDefs = [
+    { tex: TEX.moon() }, { tex: TEX.mars(), glow: 0xff9a70 }, { tex: TEX.nep(), glow: 0x8fe0ff },
+    { tex: TEX.sat(), ring: '230,210,176' }, { tex: TEX.venus(), glow: 0xffd9a0 }
+  ];
+  const btns = [...document.querySelectorAll('.pl')];
+  const heroes = heroDefs.map(d => { const p = planet(d); p.userData.h = 0; scene.add(p); return p; });
+  btns.forEach((b, i) => {
+    b.addEventListener('pointerenter', () => heroes[i].userData.hot = 1);
+    b.addEventListener('pointerleave', () => heroes[i].userData.hot = 0);
+    b.addEventListener('focus', () => heroes[i].userData.hot = 1);
+    b.addEventListener('blur', () => heroes[i].userData.hot = 0);
+    b.addEventListener('click', () => document.querySelector(b.dataset.go).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }));
+  });
+  const e1 = document.getElementById('earth1'), e2 = document.getElementById('earth2');
+
+  let W = 0, H = 0;
+  function size() {
+    W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
+    cam.left = 0; cam.right = W; cam.top = 0; cam.bottom = -H; cam.updateProjectionMatrix();
+    starU.W.value = W; starU.H.value = H;
+  }
+  size(); addEventListener('resize', size);
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const clock = new THREE.Clock();
+  const docTop = el => el.getBoundingClientRect().top + scrollY;
+  function frame() {
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    starU.t.value = reduced ? 0 : t; starU.sc.value = scrollY;
+
+    // Earth 1 -> Earth 2, driven by scroll: 0 at top, 1 when Earth 2 sits mid-screen
+    const r1 = e1.getBoundingClientRect(), r2 = e2.getBoundingClientRect();
+    const end = Math.max(1, docTop(e2) + r2.height / 2 - H / 2);
+    const k = ease(Math.min(1, Math.max(0, scrollY / end)));
+    const x = THREE.MathUtils.lerp(r1.left + r1.width / 2, r2.left + r2.width / 2, k);
+    const y = THREE.MathUtils.lerp(r1.top + r1.height / 2, r2.top + r2.height / 2, k);
+    const rad = THREE.MathUtils.lerp(r1.width / 2, r2.width / 2, k);
+    earth.position.set(x, -y, 0); earth.scale.setScalar(rad);
+    earth.userData.body.rotation.y += reduced ? 0 : dt * .1;
+    earth.userData.clouds.rotation.y += reduced ? 0 : dt * .13;
+    earth.rotation.y = scrollY * .0012;
+
+    btns.forEach((b, i) => {
+      const r = b.getBoundingClientRect(), p = heroes[i], u = p.userData;
+      u.h += ((u.hot || 0) - u.h) * Math.min(1, dt * 8);
+      const bob = reduced ? 0 : Math.sin(t * .8 + i * 1.7) * 5;
+      p.position.set(r.left + r.width / 2, -(r.top + r.height / 2) + bob, -200);
+      p.scale.setScalar(r.width / 2 * (1 + u.h * .2));
+      p.visible = r.bottom > -200 && r.top < H + 200;
+      if (!reduced) u.body.rotation.y += dt * (.2 + i * .06);
+    });
+    renderer.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- orbit diagram: hubungan PPI Turki ---------- */
+{
+  const cv = document.getElementById('orbitCanvas'), stage = document.getElementById('stage'), info = document.getElementById('info'), tiga = document.getElementById('tiga');
+  const NODES = [
+    { n: 'PPI Turki', tex: 'ppi', r: .5, d: 'Pusat yang menaungi dan menghubungkan setiap unsur. Inilah tiga pilar gagasannya.' },
+    { n: 'Komunitas', tex: 'kom', r: .5, a: -Math.PI / 2, d: 'Komunitas pelajar berbasis minat, keilmuan, dan budaya yang tumbuh di sekitar PPI.' },
+    { n: 'Wilayah', tex: 'wil', r: .5, a: 0, k: 'Fondasi yang menghidupkan', d: 'PPI Wilayah adalah bagian yang menghidupkan dan menjadi fondasi keberadaan PPI Turki. Sebagai garda terdepan, PPI Wilayah adalah pihak pertama yang hadir ketika pelajar membutuhkan bantuan, pendampingan, ruang berinteraksi, atau tempat menyampaikan persoalan. Karena itu, dalam Kabinet Semesta PPI Wilayah menjadi prioritas utama dan penerima manfaat pertama dari kebijakan, program, dan sumber daya PPI Turki, dalam hubungan kemitraan dan gotong royong.' },
+    { n: 'KBRI', tex: 'kbri', r: .5, a: Math.PI / 2, link: true, k: 'Mitra strategis yang saling melengkapi', d: 'KBRI adalah representasi resmi negara Indonesia di Turki, sedangkan PPI Turki adalah wadah yang merepresentasikan aspirasi dan kepentingan pelajar. Keduanya bekerja sama dan bersinergi: PPI Turki menjadi mitra strategis KBRI yang menjembatani kebutuhan, aspirasi, dan persoalan pelajar, serta menjadi ruang kolaborasi untuk agenda pendidikan, sosial, kebudayaan, dan pengembangan kapasitas pelajar Indonesia.' },
+    { n: 'Eksternal', tex: 'eks', r: .5, a: Math.PI, k: 'Jembatan ke luar lingkaran', d: 'Kampus, lembaga, dernek, dan komunitas internasional di luar lingkaran PPI. PPI Turki membangun kerja sama dengan mereka untuk membuka peluang kolaborasi, memperluas jejaring pelajar, dan mempromosikan karya pelajar Indonesia di Turki, salah satunya melalui Semesta School of Diplomacy.' }
+  ];
+  const IDLE = '<p>Ketuk PPI Turki untuk melihat tiga pilar gagasan, atau planet lain untuk melihat perannya.</p>';
+  info.innerHTML = IDLE;
+  let r3;
+  try { r3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { r3 = null; }
+  const labels = NODES.map((o, i) => {
+    const b = document.createElement('button'); b.className = 'lbl'; b.textContent = o.n; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => select(i)); stage.appendChild(b); return b;
+  });
+  let sel = -1;
+  function select(i) {
+    sel = sel === i ? -1 : i;
+    labels.forEach((l, j) => l.setAttribute('aria-pressed', j === sel));
+    info.innerHTML = sel < 0 ? IDLE : '';
+    info.classList.toggle('on', sel >= 0 && !!NODES[sel].k);
+    if (sel >= 0) { const b = document.createElement('b'), p = document.createElement('p'); b.textContent = NODES[sel].n; p.textContent = NODES[sel].d; info.append(b); if (NODES[sel].k) { const k = document.createElement('span'); k.className = 'rk'; k.textContent = NODES[sel].k; info.append(k); } info.append(p); }
+    const show = sel === 0;
+    if (show) { tiga.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => tiga.classList.add('in'))); tiga.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }); }
+    else { tiga.classList.remove('in'); tiga.hidden = true; }
+  }
+  if (r3) {
+    r3.setPixelRatio(Math.min(devicePixelRatio, 2)); r3.outputColorSpace = THREE.SRGBColorSpace;
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .1, 100);
+    sc.add(new THREE.AmbientLight(0x8890c0, .45));
+    const L = new THREE.DirectionalLight(0xfff1e0, 2.4); L.position.set(-3, 4, 5); sc.add(L);
+    const core = new THREE.PointLight(0xffc89a, 6, 9, 1.6); sc.add(core);
+    const R = 4;
+    // orbit ring
+    const pts = []; for (let i = 0; i <= 200; i++) { const a = i / 200 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R, 0, Math.sin(a) * R)); }
+    sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xF7F3EC, transparent: true, opacity: .32 })));
+    // faint inner dust
+    const dN = 700, dp = new Float32Array(dN * 3);
+    for (let i = 0; i < dN; i++) { const a = Math.random() * Math.PI * 2, rr = 1.8 + Math.random() * 3.6; dp[i * 3] = Math.cos(a) * rr; dp[i * 3 + 1] = (Math.random() - .5) * .25; dp[i * 3 + 2] = Math.sin(a) * rr; }
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xF7E3C8, size: .025, transparent: true, opacity: .55, depthWrite: false })); sc.add(dust);
+
+    const objs = NODES.map(o => {
+      const p = planet({ tex: TEX[o.tex](), ring: o.ring, ringS: .72, glow: o.n === 'PPI Turki' ? 0xF4A81A : 0xC9B8FF, tilt: .35, seg: 64 });
+      p.scale.setScalar(o.r); sc.add(p); p.userData.node = o; p.userData.h = 0; return p;
+    });
+    const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xF4A81A, transparent: true, opacity: .95 }));
+    sc.add(link);
+
+    // optional Meshy models replace the code-drawn spheres
+    if (Object.values(MESHY_MODELS).some(Boolean)) {
+      import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => {
+        const ld = new GLTFLoader();
+        objs.forEach(p => {
+          const url = MESHY_MODELS[p.userData.node.n]; if (!url) return;
+          ld.load(url, g => {
+            const m = g.scene, box = new THREE.Box3().setFromObject(m), s = new THREE.Vector3(); box.getSize(s);
+            m.scale.setScalar(2 / Math.max(s.x, s.y, s.z)); box.setFromObject(m); m.position.sub(box.getCenter(new THREE.Vector3()));
+            p.userData.body.visible = false; p.add(m); p.userData.body = m;
+          });
+        });
+      });
+    }
+
+    let w = 0, h = 0, speed = 1, hot = -1;
+    function fit() {
+      w = stage.clientWidth; h = stage.clientHeight; r3.setSize(w, h, false);
+      cam.aspect = w / h; const narrow = w / h < 1;
+      cam.position.set(0, narrow ? 7 : 5.4, narrow ? 13.5 : 10.5); cam.lookAt(0, -.2, 0); cam.updateProjectionMatrix();
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+    const ray = new THREE.Raycaster(), m = new THREE.Vector2();
+    const pick = e => { const r = cv.getBoundingClientRect(); m.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(m, cam); const hit = ray.intersectObjects(objs.map(o => o.userData.body), true)[0]; if (!hit) return -1; let o = hit.object; while (o && !o.userData.node) o = o.parent; return o ? objs.indexOf(o) : -1; };
+    cv.addEventListener('pointermove', e => { hot = pick(e); cv.style.cursor = hot >= 0 ? 'pointer' : 'default'; });
+    cv.addEventListener('pointerleave', () => hot = -1);
+    cv.addEventListener('click', e => { const i = pick(e); if (i >= 0) select(i); });
+
+    const v = new THREE.Vector3(), clk = new THREE.Clock(); let ang = 0, visible = true;
+    new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(stage);
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clk.getDelta(), .05); if (!visible) return;
+      speed += ((hot >= 0 || sel >= 0 ? .15 : 1) - speed) * Math.min(1, dt * 3);
+      if (!reduced) ang += dt * .18 * speed;
+      objs.forEach((p, i) => {
+        const o = p.userData.node, u = p.userData;
+        u.h += (((hot === i || sel === i) ? 1 : 0) - u.h) * Math.min(1, dt * 8);
+        if (i) p.position.set(Math.cos(o.a + ang) * R, 0, Math.sin(o.a + ang) * R);
+        p.scale.setScalar(o.r * (1 + u.h * .18));
+        if (!reduced) u.body.rotation.y += dt * (i ? .5 : .15);
+        v.copy(p.position); v.y -= o.r * 1.15 + .15; v.project(cam);
+        labels[i].style.left = ((v.x + 1) / 2 * w) + 'px'; labels[i].style.top = ((1 - v.y) / 2 * h) + 'px';
+        labels[i].style.zIndex = Math.round(100 + p.position.z * 10);
+      });
+      const kb = objs[3].position; link.geometry.attributes.position.setXYZ(1, kb.x, kb.y, kb.z); link.geometry.attributes.position.needsUpdate = true;
+      if (!reduced) dust.rotation.y += dt * .03 * speed;
+      r3.render(sc, cam);
+    }
+    tick();
+  } else {
+    labels.forEach((l, i) => { const a = NODES[i].a ?? 0, c = i === 0; l.style.left = c ? '50%' : 50 + Math.cos(a) * 38 + '%'; l.style.top = c ? '50%' : 50 + Math.sin(a) * 38 + '%'; });
+  }
+}
+</script>
+</body>
 </html>

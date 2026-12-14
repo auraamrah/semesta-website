@@ -103,7 +103,6 @@ main {
     }
 }
 
-<<<<<<< HEAD
 /* ---------- Elastic Pull (Grab) Animation ---------- */
 section[data-grab] {
     will-change: transform;
@@ -126,8 +125,6 @@ section[data-grab].grab-snap {
     }
 }
 
-=======
->>>>>>> 4bb7bb7556e5a0aad81b290ed6b60d9642c18797
 .sr {
     position: absolute;
     width: 1px;
